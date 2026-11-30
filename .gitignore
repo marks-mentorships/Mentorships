@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private payment tracking, never publish
+mentorship-payments.csv
+
+# Private mentee resumes, never publish
+resume/mentee_resumes/
