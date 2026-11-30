@@ -3,7 +3,7 @@ from datetime import datetime
 import json
 import os
 
-from tracker import mention, roster_message, to_nudge, weekly_message
+from tracker import mention, payment_targets, roster_message, to_nudge, weekly_message
 
 
 def contrib(n, repos=(), days=()):
@@ -77,5 +77,9 @@ assert text == "Mentee roster: 2 mentees"
 with open(os.path.join(os.path.dirname(__file__), "mentees.json")) as f:
     real = json.load(f)
 assert len(roster_message(real)[1][1]["rows"]) == len(real) + 1
+
+# payment reminders go to user and DM IDs only; a blank or channel ID is skipped
+pay = [{"name": "A", "slack": "U1"}, {"name": "B", "slack": "D2"}, {"name": "C", "slack": ""}, {"name": "E", "slack": "C3"}]
+assert [m["name"] for m in payment_targets(pay)] == ["A", "B"]
 
 print("ok")

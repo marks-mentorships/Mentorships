@@ -3,6 +3,7 @@
 `python tracker.py daily`  : channel reminder to commit, and DM anyone with no commits in 3 days.
 `python tracker.py weekly` : per-mentee summary of the last 7 days.
 `python tracker.py roster` : the mentees.json roster as a table in the channel.
+`python tracker.py payment`: DM every mentee a payment reminder (runs on the 15th).
 
 Roster posts are skipped (and the payload printed) when SLACK_BOT_TOKEN is unset, so it's a dry run.
 """
@@ -148,6 +149,23 @@ def roster_message(mentees):
     return f"Mentee roster: {len(mentees)} mentees", blocks
 
 
+PAYMENT_REMINDER = (
+    "Friendly reminder: your mentorship payment is due. "
+    "If anything looks off or you need to talk about timing, message Mark directly."
+)
+
+
+def payment_targets(mentees):
+    """Mentees with a Slack user or DM ID. Anyone without one is printed so the roster can be fixed."""
+    targets = []
+    for m in mentees:
+        if (m.get("slack") or "").startswith(("U", "W", "D")):
+            targets.append(m)
+        else:
+            print(f"no Slack ID for {m['name']}, skipping payment reminder")
+    return targets
+
+
 def post(channel, text, blocks=None):
     payload = {"channel": channel, "text": text}
     if blocks:
@@ -176,6 +194,23 @@ def main():
             return
         post(os.environ["SLACK_CHANNEL"], text, blocks)
         print(text)
+        return
+
+    if mode == "payment":
+        with open(os.path.join(os.path.dirname(__file__), "mentees.json")) as f:
+            mentees = json.load(f)
+        targets = payment_targets(mentees)
+        if not os.environ.get("SLACK_BOT_TOKEN"):
+            for m in targets:
+                print(f"would DM {m['name']} ({m['slack']})")
+            print("(dry run: SLACK_BOT_TOKEN not set, nothing sent)")
+            return
+        for m in targets:
+            try:
+                post(m["slack"], PAYMENT_REMINDER)
+                print(f"reminded {m['name']}")
+            except (Exception, SystemExit) as e:
+                print(f"payment reminder to {m['name']} failed: {e}")  # keep going for the rest
         return
 
     with open(os.path.join(os.path.dirname(__file__), "mentees.json")) as f:
