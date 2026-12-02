@@ -14,6 +14,8 @@ Transformation is the **T** in ELT: turning raw data into tables people can use 
 
 Every model has one job. If a model is 400 lines long, it's three models.
 
+![Lineage from raw_reviews through stg_reviews and int_reviews to fct_reviews, and raw_airlines through stg_airlines to dim_airlines, with the marts highlighted](images/draw-dbt-layers.png)
+
 ## Data modelling
 
 - **Grain first.** Before you write a fact table, write down what one row is: "one row per review", "one row per order line per day". Most wrong numbers come from a grain nobody stated.
@@ -22,6 +24,8 @@ Every model has one job. If a model is 400 lines long, it's three models.
 - **Slowly changing dimensions.** When an attribute changes over time (a customer's city, a product's price), decide whether you keep history. dbt snapshots do this.
 - **Incremental models.** For large, append-only data, process only new rows. Know how you handle late-arriving data and deletes.
 
+![A star schema: fct_reviews at the grain of one row per review, joined by keys to dim_airlines, dim_dates, dim_travellers and dim_routes](images/draw-star-schema.png)
+
 ## Data quality
 
 - **Generic tests:** `unique` and `not_null` on every primary key, `relationships` between facts and dimensions, `accepted_values` on status columns.
@@ -29,6 +33,8 @@ Every model has one job. If a model is 400 lines long, it's three models.
 - **Custom tests** for a business rule only your data has ("a review's rating is between 1 and 10").
 - **CI:** run SQLFluff and `dbt build` on every pull request, so a broken model never reaches the dashboard.
 - **Docs:** descriptions on models and columns, and generated dbt docs.
+
+![A reviews table where a unique test catches a duplicate review_id 102 and a custom test catches a rating of 11, so dbt build stops before the dashboard](images/draw-tests-stop-bad-data.png)
 
 ## By role
 

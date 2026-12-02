@@ -6,6 +6,8 @@ The data source decides more about your project than any tool does. It decides w
 
 Think of it as a ladder. Each step up is harder, more original and more like a real job.
 
+![A five-step staircase of data sources: static files (Kaggle CSV), open data (CFPB complaints), APIs (Coinbase prices), web crawling (airlinequality.com), and your own data at the top, highlighted. A blue arrow shows each step is harder and more original.](images/draw-source-ladder.png)
+
 | Level | Source | Effort | Originality | Good for |
 |---|---|---|---|---|
 | 1 | **Static files:** Kaggle, Maven Analytics, course datasets | Low | Low | Learning a tool. Rarely a portfolio project on its own |
@@ -58,6 +60,8 @@ When a site has the data but no API, you build the scraper. This is where you ge
 - **Plan for change.** Sites change their layout. Tests on your parser, and an alert when a run returns zero rows, are the difference between a script and a pipeline.
 - **Parallelise once it works.** One page at a time is fine for 100 pages, not for 100,000.
 
+![A scraping pipeline: website, raw HTML saved as page_0412.html (highlighted), parser, rows. The parser is crossed out because the layout changed, and a blue arrow loops from the saved HTML back to the parser: re-parse, no re-scrape.](images/draw-raw-before-parse.png)
+
 **In my projects:** for [Skytrax reviews](https://github.com/MarkPhamm/skytrax_reviews) I scraped 160K+ airline, seat, lounge and airport reviews from AirlineQuality.com with BeautifulSoup and 26 parallel Airflow tasks. The site has since shut down permanently, so nobody can recreate this dataset. That's an only-me fact, and it came from picking a hard source.
 
 ## Level 5: your own data
@@ -67,6 +71,8 @@ The best source is one only you have access to: your university club's membershi
 - **You get real stakeholders.** Someone will actually use your dashboard and tell you it's wrong. That's the best interview story there is.
 - **Get permission and anonymise.** Never publish personal data. Hash IDs, drop names and emails, and publish a sample or synthetic copy if the raw data can't go public.
 - **You can go one level further with a real database.** Put the data in Postgres and replicate it into a warehouse with CDC, the way production systems work.
+
+![A raw member table with member_id, name, email and joined columns stays private; name and email are crossed out. The publishable copy keeps only a hashed member_id (highlighted) and joined.](images/draw-anonymise.png)
 
 **In my projects:** for [fivetran_snowflake_dbt_demo](https://github.com/MarkPhamm/fivetran_snowflake_dbt_demo) I rebuilt my ingestion as a real app database: Neon Postgres, replicated into Snowflake by Fivetran CDC, then dbt. Changing five rows in Postgres and following them to the reporting tables is how I found out why revenue came out wrong. The full story is in [my three-part Substack series](https://markphammm.substack.com/p/i-rebuilt-my-ingestion-pipeline-with).
 

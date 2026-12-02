@@ -12,6 +12,10 @@ The landing zone (also called raw, bronze or staging storage) holds data **exact
 - **Record metadata.** When it was loaded, from where, by which run. You'll need it the first time two numbers disagree.
 - **Keep it out of Git.** Raw data goes in object storage or a local folder in `.gitignore`. Commit a small sample at most.
 
+![A folder tree raw/reviews/ with one load_date folder per day holding a parquet file. The 2026-11-03 folder is highlighted as a bad day: delete that one folder and reload it.](images/draw-partitions.png)
+
+![A raw.reviews table whose last three columns, _loaded_at, _source and _run_id, are highlighted: who, when and which run loaded each row.](images/draw-metadata.png)
+
 ## Where it lives
 
 | Option | What it is | Good for |
@@ -34,6 +38,8 @@ Many teams use both: files in object storage, then `COPY INTO` a raw schema in t
 - **[Skytrax](https://github.com/MarkPhamm/skytrax_reviews_extract_load):** scraped reviews land in S3 under `raw/` and `processed/`, then `COPY INTO` Snowflake. The source site has since shut down permanently, so that raw data is the only copy left. That's exactly why the landing layer exists.
 - **[local_warehouse_pipeline](https://github.com/MarkPhamm/local_warehouse_pipeline):** Parquet files in a local `landing/` folder, read by DuckDB.
 - **[local_lakehouse_pipeline](https://github.com/MarkPhamm/local_lakehouse_pipeline):** monthly NYC taxi Parquet files uploaded to MinIO under `s3://warehouse/raw_data/yellow_trips/`.
+
+![Skytrax flow: the airlinequality.com website is crossed out because it shut down; the scraper writes to S3 with raw/ (highlighted) and processed/, then COPY INTO Snowflake. A blue arrow says raw/ is the only copy left.](images/draw-skytrax-only-copy.png)
 
 ## Common mistakes
 

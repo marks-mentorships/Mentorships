@@ -16,6 +16,8 @@ A post went viral on LinkedIn: a chat screenshot where HR rejects a candidate be
 
 Think about it for a second. The company put its own take-home assignment in a public repo. The candidate found it, did the work early, and did it well. That's initiative, and arguably exactly what you'd want in an engineer. So my reply was simple: **blame yourself first if the take-home is on a public GitHub repo.**
 
+![A take-home inside a public repo is found by a candidate who does it early; 'nosy?' is crossed out and 'initiative' is highlighted, with the note blame yourself first](images/draw-take-home.png)
+
 The title didn't make the take right. And plenty of people agreeing with something doesn't make it right either.
 
 ## How to spot it
@@ -27,6 +29,8 @@ Take a step back before you react, agree or repost.
 3. **Look at where they're coming from.** What do they gain if you believe them? Engagement, followers, course sales, defending a decision they already made? Incentives explain a lot of opinions.
 4. **Check it against what you know.** Does it hold up from first principles? Against your own experience? Against people you trust who've actually done it?
 
+![Four boxes in a row: the claim, background, incentives (highlighted), my check, each with a question underneath, then decide](images/draw-four-looks.png)
+
 ### Red flags
 
 - **"X is dead"** (SQL is dead, data analysis is dead, Power BI is dead), usually followed by something to buy.
@@ -35,6 +39,8 @@ Take a step back before you react, agree or repost.
 - **A title used as the argument** instead of a reason.
 - **Guaranteed results:** "Do these 5 things and you'll get hired in 30 days."
 - **Rage bait** designed to make you comment, not to make you think.
+
+![Six red flags in boxes: X is dead, nobody talks, perfect screenshot, title = argument (highlighted), guaranteed results, rage bait](images/draw-red-flags.png)
 
 ## Then decide whether to call it out
 

@@ -12,6 +12,10 @@ An analytics engineer turns raw data into tables the business can trust. Your pr
 - **CI.** A GitHub Actions workflow that runs SQLFluff and `dbt build` on pull requests. Slim CI (`state:modified+`) if you want to go one level deeper.
 - **A thin serving layer.** One dashboard or a semantic layer (MetricFlow) on top of your marts, to prove the model answers real questions.
 
+![Hand-drawn pipeline of dbt layers: sources, then stg_ (rename, cast), int_ (joins, logic), then fct_ and dim_ marts (what BI reads), with one job per layer](images/draw-layers.png)
+
+![Hand-drawn star schema: a fact table in the middle with its grain "one row per review", five dimension tables around it, and surrogate keys joining them](images/draw-star-schema.png)
+
 **Where analytics engineers go wrong:** one giant model with 400 lines of SQL, tests only on one column, no stated grain, "dbt project" that's really a folder of views with no layers, and the jaffle shop sample with a new name.
 
 ## Project ideas
@@ -27,5 +31,7 @@ What matters: a layered dbt project, a deliberate model with a stated grain, dat
 - **CI/CD for dbt.** Slim CI on pull requests, SQLFluff, deferred builds against production state, docs deployed on merge. This is the infrastructure side of AE, and it's what my [skytrax_reviews_transformation](https://github.com/MarkPhamm/skytrax_reviews_transformation) repo is about ([live dbt docs](https://d38l3fc9bckvbz.cloudfront.net/#!/overview/ba_transformation?g_v=1)).
 
 **Level up:** add source freshness checks, a custom generic test for a business rule only your data has, an ER diagram of your marts, and hosted dbt docs.
+
+![Hand-drawn staircase of dbt tests from unique and not_null as the floor up to relationships, accepted_values, source freshness and a custom test only your data needs](images/draw-test-ladder.png)
 
 — Mark Pham

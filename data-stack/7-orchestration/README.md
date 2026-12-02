@@ -4,6 +4,8 @@
 
 Orchestration runs every step of the pipeline in the right order, on a schedule, with retries, and tells you when something fails. It's the difference between a pipeline and a set of scripts you run by hand.
 
+![A DAG: a 6am daily trigger fans out to 26 parallel scrape tasks, dbt_build waits for all of them, then refresh_dashboard runs](images/draw-dag.png)
+
 ## What an orchestrator does
 
 - **Dependencies:** ingestion finishes before dbt starts; dbt finishes before the dashboard refreshes. The steps form a DAG (directed acyclic graph).
@@ -12,6 +14,8 @@ Orchestration runs every step of the pipeline in the right order, on a schedule,
 - **Backfills:** re-run last March for one source without touching the rest.
 - **Alerts and history:** you know what ran, how long it took, and what broke.
 - **Parallelism:** independent tasks run at the same time.
+
+![A flaky API recovers on retry 2 after growing waits, while an API that stays down fails after retry 3 and sends an alert](images/draw-retries.png)
 
 ## The options
 
@@ -31,6 +35,8 @@ Airflow is the safe bet for job posts. Dagster and Prefect are nicer to learn on
 - **Idempotent tasks.** Running a task twice for the same date gives the same result. Without this, retries and backfills create duplicates.
 - **Parameterise by date.** Each run processes "its" date, not "now". That's what makes backfills possible.
 - **No logic in the DAG file.** The DAG wires steps together; the work lives in your ingestion code and dbt models.
+
+![Running a task twice for the same date: appending gives 4 rows with duplicates, replacing that date keeps 2 rows](images/draw-idempotent-rerun.png)
 
 ## By role
 

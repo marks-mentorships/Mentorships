@@ -23,8 +23,14 @@ Three things to notice:
 - **You can run the whole stack on a laptop.** DuckDB as the warehouse, Parquet files as the landing zone, dbt Core, Prefect or Dagster, and a free BI tool. No cloud bill, and a reviewer can clone it and run it. Cloud (Snowflake, S3, Terraform) is a level up, not a requirement.
 - **Each layer is a separate concern.** Your ingestion code shouldn't clean data. Your dashboard shouldn't contain business logic that belongs in a dbt model. Mixing layers is the first thing I look for in a review.
 
+![Two rows. ETL: source, transform in the script, then a warehouse holding clean rows only, so the raw data is gone. ELT: source, landing with raw untouched (highlighted), warehouse, then dbt models, with a blue arrow looping back to landing: wrong model, re-run from raw.](images/draw-elt-vs-etl.png)
+
+![Three boxes. Ingestion extracts and loads, never cleans. A dbt model joins, renames and holds the logic. A dashboard shows charts and filters, never business logic; a revenue formula sitting in the dashboard gets a blue arrow pointing it to the dbt model.](images/draw-one-job-per-layer.png)
+
 The tour of how these tools fit together, plus the software engineering basics (repo structure, virtual environments, env vars) every project needs, is in my two-part Substack series: [Part 1: The prerequisite](https://markphammm.substack.com/p/component-of-a-technical-data-project) and [Part 2: Building blocks](https://markphammm.substack.com/p/component-of-a-technical-data-project-59e).
 
 **In my projects:** [local_warehouse_pipeline](https://github.com/MarkPhamm/local_warehouse_pipeline) is the whole stack on one laptop: the CFPB consumer complaints API → dlt and PyArrow → Parquet in a `landing/` folder → DuckDB → dbt → dashboards, orchestrated by Prefect, with GitHub Actions CI. Zero cloud dependencies ([write-up](https://substack.com/home/post/p-178105495)). [Skytrax reviews](https://github.com/MarkPhamm/skytrax_reviews) is the same shape in the cloud: a scraper, 26 parallel Airflow tasks, S3 as the landing zone, Snowflake, dbt and Terraform ([project site](https://markphamm.github.io/skytrax_reviews/)).
+
+![The same six layers, source to serving, drawn twice: on a laptop (CFPB API, dlt and PyArrow, Parquet landing folder, DuckDB, dbt, dashboards) and in the cloud (scraper, Airflow, S3, Snowflake, dbt). Different tools, same layers.](images/draw-same-layers.png)
 
 — Mark Pham

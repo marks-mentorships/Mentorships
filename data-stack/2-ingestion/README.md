@@ -12,6 +12,10 @@ Ingestion is the **E** and the **L** in ELT: extract data from the source, load 
 - **Doesn't transform.** Load the data as it arrived. Renaming, cleaning and joining belong in [transformation](../5-transformation/README.md). If you clean in your ingestion script, you can never get the original back.
 - **Keeps secrets out of the code.** API keys in env vars or a secrets manager, never in the repo.
 
+![An orders table with id and updated_at. A dashed line marks the saved cursor 2026-11-02; rows 103, 104 and 105 below it are highlighted and are the only ones run 2 loads into the platform. The next cursor is 2026-11-04.](images/draw-cursor.png)
+
+![Running the same job twice. A plain insert goes from 3 rows to 6, with the duplicates highlighted. An upsert on order_id stays at 3 rows, circled in blue.](images/draw-idempotent.png)
+
 ## Batch, CDC or streaming
 
 | Pattern | How it works | Use it when | Example tools |
@@ -21,6 +25,8 @@ Ingestion is the **E** and the **L** in ELT: extract data from the source, load 
 | **Streaming** | Events flow continuously, processed within seconds | The data changes by the second and someone acts on it by the second | Kafka, Kinesis, Pub/Sub, then Spark or Flink |
 
 **Start with batch.** Streaming on data that updates once a day is tool soup, not engineering.
+
+![Three lanes: batch (a daily chunk of rows, highlighted, with a blue start here note), CDC (insert, update and delete events from the change log), and streaming (a continuous trail of events every second).](images/draw-batch-cdc-streaming.png)
 
 ## Build or buy
 
