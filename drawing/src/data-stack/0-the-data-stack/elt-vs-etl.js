@@ -1,0 +1,20 @@
+// ETL cleans before load (raw lost); ELT lands raw, transforms inside the warehouse
+const bx=(x,y,w,h,a,b)=>{rect(x,y,w,h);text(a,x+w/2,y+(b?h/2-4:h/2+16),50);if(b)text(b,x+w/2,y+h/2+42,32,'middle','#666');};
+const ar=(x1,x2,y)=>arrow([[x1,y],[(x1+x2)/2,y-8],[x2,y]],{strokeWidth:2.6});
+text('ETL',60,200,70,'start'); text('clean first',60,265,40,'start','#666');
+bx(300,150,320,140,'source');
+bx(760,150,420,140,'transform','in the script');
+bx(1320,150,380,140,'warehouse','clean rows only');
+ar(625,755,220); ar(1185,1315,220);
+text('raw is gone',1510,350,46,'middle','#666');
+line(60,470,1940,470,{strokeWidth:2,strokeLineDash:[12,14],roughness:1});
+text('ELT',60,640,70,'start'); text('load first',60,705,40,'start','#666');
+highlight(690,570,380,200);
+bx(300,600,320,140,'source');
+bx(710,600,340,140,'landing','raw, untouched');
+bx(1150,600,320,140,'warehouse');
+bx(1590,600,340,140,'dbt models','clean in sql');
+ar(625,705,670); ar(1055,1145,670); ar(1475,1585,670);
+arrow([[1700,760],[1450,900],[890,900],[880,780]],{strokeWidth:3,stroke:BLUE});
+text('wrong? re-run from raw',1250,975,50,'middle',BLUE);
+signature();

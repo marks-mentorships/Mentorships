@@ -6,6 +6,8 @@ Most resumes fail the human, because they all look and read the same: a colourfu
 
 There's one important twist compared with the other guides: **on a resume, the layout should look like everyone else's.** Recruiters read thousands of clean, single-column resumes, and they read them fastest. Don't differentiate with design. Differentiate with **content**: the numbers, the scope and the only-me facts.
 
+![Hand-drawn pair of resumes: a minion resume with a photo, skill bars and an objective, next to a familiar single-column resume where the numbers 300GB+, 100GB and 50% are highlighted](images/draw-minion-vs-familiar.png)
+
 This guide uses three versions of my own resume, so you can see what changed as I grew:
 
 | Version | When | What it was for |
@@ -106,6 +108,8 @@ The most important section by far.
 >
 > ✅ Refactored a 300GB+ RTB bidding dbt model: non-SARGable filters → anti-joins, pruned upstream deps, tuned DISTKEY and SORTKEY – cutting storage 100GB and runtime 50%
 
+![Hand-drawn bullet from my resume with the action, scope and tool underlined and the result, storage cut by 100GB and runtime by 50%, highlighted](images/draw-bullet-anatomy.png)
+
 - **Numbers wherever they're honest:** money, time, rows, users, partners, tests, PRs. If a number is a projection, say so ("projected to…").
 - **Bold the numbers and key tools** so a skimmer catches them. My current resume does this in every bullet.
 - **Name the specific technique,** not just the tool. "Anti-joins", "SCD2 via gaps-and-islands", "idempotent day-partitioned Parquet" tell an expert you actually did it.
@@ -205,6 +209,8 @@ So sometimes you have to inflate yourself to look more impressive. But inflate t
 - **If you're too risky, you lose too.** Claims you can't explain, numbers you can't derive, tools you've only read about.
 
 **Find your sweet spot.** The test: could you defend this line for 10 minutes while a senior engineer drills into it? If yes, play it, and play it with confidence: use the strongest verb that's defensible and the most generous number you can explain. If no, pull it back until you can.
+
+![Hand-drawn three cards of the same resume line: too safe, sweet spot (the one you can defend for 10 minutes) and a bluff that gets called](images/draw-poker-spectrum.png)
 
 | Too safe | Sweet spot | Bluff gets called |
 |---|---|---|

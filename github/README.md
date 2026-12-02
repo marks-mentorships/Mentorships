@@ -4,6 +4,8 @@ Your resume and LinkedIn **claim** you can build pipelines, write SQL and model 
 
 Someone clicking through from your resume will spend about 30 seconds here. In that time they should see who you are, what you build, and one or two projects worth opening.
 
+![A 30-second path across a GitHub profile: who you are (photo and bio), what you build (profile README), then one or two projects (pinned repos, highlighted)](images/draw-thirty-seconds.png)
+
 The problem: most candidates' GitHub looks the same. The default "Hi there 👋" README, a Titanic notebook, a Netflix EDA, a course capstone that 5,000 other students submitted. A tidy version of that is still a minion profile. **What gets you hired is the project the hiring manager has never seen before.**
 
 So this guide starts with what to build. Then it walks through a GitHub profile in the order a visitor sees it, top to bottom, with a screenshot of the same part of [my profile](https://github.com/MarkPhamm) (November 2026) in each section. Each section ends with a short checklist, and the full [self-review checklist](#self-review-checklist) is at the end.
@@ -35,6 +37,8 @@ The [projects guide](../projects/README.md) goes deeper: what each role's projec
 - **[Skytrax reviews](https://github.com/MarkPhamm/skytrax_reviews):** instead of downloading a Kaggle CSV, I scraped 160K+ airline reviews myself with 26 parallel Airflow tasks. The source site has since shut down permanently, so nobody can recreate this dataset.
 
 None of these exist in anyone else's profile. That's what makes a hiring manager stop and open the repo.
+
+![Four tutorial repo cards (titanic, netflix eda, iris, superstore) next to one highlighted Skytrax reviews card with 160K+ scraped reviews that nobody can recreate](images/draw-pinned-cards.png)
 
 **Checklist:**
 
@@ -71,6 +75,8 @@ Create a public repo with **exactly your username** as its name (mine is `MarkPh
 Keep it skimmable: if it takes more than a minute to scroll through, cut it down. And **make it yours.** Thousands of profile READMEs use the same generator: a wave emoji, "I'm a passionate developer", a wall of badges and a stats card. A README that does exactly that is a minion README. Add at least one thing that's only yours: a sentence in your own voice, a fact nobody else has, a visual built from your own data.
 
 Mine has five parts, in this order.
+
+![The five parts of my profile README top to bottom (header, about me + links, experience, tech stack, stats), with 8 scheduled GitHub Actions redrawing the about section nightly and the stats every 2 hours](images/draw-readme-parts.png)
 
 ### 2a. A header with personality
 

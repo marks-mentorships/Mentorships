@@ -12,6 +12,8 @@ That said, you have to pick something for your project. Here's how I'd choose.
 - **Then check who can see it.** A dashboard a recruiter can't open is a screenshot. Prefer a tool with a public link, or record a short video.
 - **Then check your laptop.** Power BI Desktop only runs on Windows. On a Mac, that decides for you.
 
+![Three checks for picking a BI tool: count the tool in 20 job posts (Power BI 15 of 20), check it has a public link, and check your laptop runs it, then pick one](images/draw-pick-by-job-posts.png)
+
 ## The options
 
 | Tool | Good for | Watch out for |
@@ -30,7 +32,11 @@ That said, you have to pick something for your project. Here's how I'd choose.
 - **Analytics engineer:** something SQL-first that sits on your marts (Mode, Metabase, or a semantic layer like MetricFlow). The model is the project; the BI tool only proves the model answers questions.
 - **Data engineer:** whatever is fastest to run next to your pipeline (Metabase or Superset in Docker, Streamlit, or a simple web dashboard). One chart is enough.
 
+![Each role pairs with a tool and what counts: analyst with the job-post tool and the dashboard, analytics engineer with Mode or Metabase and the model, data engineer with Metabase in Docker and one chart](images/draw-bi-by-role.png)
+
 **My take:** I moved from Power BI to Mode because it's SQL-native, lets me run Python on top of the query results, needs nothing installed, and works on a Mac. The reasons are in my [Mode Analytics post](https://www.facebook.com/share/p/19ycyUhoyQ/) (Vietnamese). My mentees built their Skytrax dashboards in Mode (see the [data analyst page](../../projects/data-analyst/README.md)), and one of them landed an internship offer with a Mode project on airline reviews.
+
+![The fct_reviews mart holds the logic; a SQL query feeds a dashboard that only reads it and shows average rating by month](images/draw-mart-to-dashboard.png)
 
 ## Common mistakes
 

@@ -39,9 +39,13 @@ Apply the same way:
 
 Swipes keep the pipeline full. Super Likes are where you win the roles that matter most. Don't mix them up: a Super Like on everything is the same as a Super Like on nothing, and you'll spread yourself too thin to stand out on the roles you care about.
 
+![Many small applications on the left, each a few minutes, versus one big tailored application on the right for your top 5-10 roles](images/draw-swipe-vs-super-like.png)
+
 ## Your resume is your Tinder profile
 
 Someone gives it **about 5 seconds** before deciding left or right. So put your best stuff where they'll see it first:
+
+![A clock showing about 5 seconds next to a resume with the strongest achievement and only-me advantage highlighted at the top, and typos, broken links and an empty GitHub crossed out](images/draw-five-seconds.png)
 
 - Your strongest, most specific achievement at the top, not buried in the third bullet of your second job.
 - Your [competitive advantage](../4-competitive-advantage/README.md) up front.
@@ -60,6 +64,8 @@ If you've swiped a lot and nothing's coming back, the market isn't the only prob
 | Interviews → offers | The dates go badly | Interview prep, confidence ([Prove, don't beg](../7-prove-dont-beg/README.md)) and how specifically you've prepared for that team ([the Lazard story](../4-competitive-advantage/README.md#how-i-got-into-lazard)) |
 
 Track your numbers in a spreadsheet: where you applied, when, and how far you got. After 30–50 applications you'll know which stage is broken, and you can fix that instead of guessing.
+
+![The funnel from applications to replies to interviews to offers, with what to fix at each stage and a note to track 30-50 applications](images/draw-fix-the-funnel.png)
 
 ## A good introduction beats a hundred swipes
 

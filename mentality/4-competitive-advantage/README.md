@@ -28,6 +28,8 @@ In the final round for my data engineering internship at Lazard, I was up agains
 
 Penn, Brown, Cornell, Columbia, Columbia… and one personal Gmail. Mine. TCU isn't a target school, so I didn't have a target-school email. (Another intern joined later. Obviously, he was from Stanford.)
 
+![The intern cohort email drawn as six envelopes: five .edu addresses and one gmail.com, highlighted as mine](images/draw-inbox.png)
+
 On school, I was completely mogged. And they're some of the smartest people I've ever met:
 
 - [Sky Luo](https://www.linkedin.com/in/skyluo24/) is now at Bloomberg.
@@ -43,6 +45,8 @@ So how did I get the same offer? **Not the school.**
 - **I spent two days studying Snowflake non-stop.**
 
 That's the answer to "why would I hire you instead of an Ivy League kid?" **You won't out-school them. You can out-prepare them.** The name opens doors for them. You have to open your own, so prepare like it.
+
+![Three steps up to the offer: their tech stack, networked first, 2 days Snowflake](images/draw-out-prepare.png)
 
 ## Your answer is already in your story
 
@@ -95,6 +99,8 @@ Once you have it, use it everywhere, consistently:
 - **The first line of every cold message.**
 
 A simple shape for the pitch: **who you are → your only-me fact → what it means for them.**
+
+![The pitch in three boxes: who you are, only-me fact, what it means, with SQL since high school as the example](images/draw-pitch.png)
 
 > I'm a data analyst who started writing SQL in high school, six years and 1,000+ problems ago. I'm looking for an analytics engineering role where I can go deeper into modelling and pipelines.
 

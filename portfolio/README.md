@@ -18,6 +18,8 @@ Build one if any of these are true:
 
 If you don't have projects yet, spend the time on projects first. An empty portfolio is worse than none.
 
+![Decision sketch: if any of 3+ projects, you write, or presentation matters is true, build the site; if none, projects first](images/draw-should-you.png)
+
 **Checklist:**
 
 - [ ] At least one is true: I have 3+ projects worth explaining, I write, or presentation matters for the roles I want. If none are, I'm building projects first.
@@ -34,6 +36,8 @@ You're a data person, not a front-end developer, and that's fine.
 Ship a simple version in a weekend, then improve it. A live site with 80% polish beats a perfect site that's never deployed.
 
 **But a template is where you start, not where you finish.** Popular templates have thousands of forks. If a recruiter has seen the template demo, and they have, a site that still looks like it says "I filled in a form". Every month, change something until the site stops looking like the template.
+
+![A template page with thousands of forks next to my page with three sections added one at a time: data-flow diagram, SQL editor and testimonials IDE](images/draw-template-to-yours.png)
 
 **On my site:** I started from [folio](https://github.com/ayush013/folio) by Ayush Singh (MIT, credited in my README). It's built with Next.js, Tailwind CSS and GSAP, deployed on Netlify from `main`, on a custom domain. All the content (roles, projects, skills, testimonials, links) lives in one file, `constants.ts`, so adding a new job is a single edit, and a changelog (`VERSION.md`) records every change. The sections that make it memorable (the data-flow diagram, the SQL editor, the testimonials IDE below) aren't in the template at all; I added them one at a time.
 
@@ -175,6 +179,8 @@ Make it trivially easy to reach you: email or a booking link (Calendly, Cal.com)
 ## Keep it current
 
 An outdated portfolio is worse than none. Every time something changes (new job, new project, new article), update LinkedIn, GitHub and the portfolio **together**, so all three tell the same story with the same titles and dates.
+
+![LinkedIn, GitHub and the portfolio linking to each other, with "same titles, same dates" in the middle](images/draw-links-together.png)
 
 **Checklist:**
 

@@ -14,6 +14,8 @@ Two things change after school.
 
 **It's a zero-sum game.** There's one offer. If you get it, someone else doesn't. There's no curve where everyone passes. And there's no objective scale either, just a group of people deciding who they believe in most.
 
+![School: top 30 by score all make it. Real world: one offer among several people, decided by who they believe](images/draw-school-vs-real.png)
+
 So it comes down to **who works harder and who works smarter**, and who can make the people in the room believe it.
 
 ## Prove, don't beg
@@ -21,6 +23,8 @@ So it comes down to **who works harder and who works smarter**, and who can make
 You have to prove to them that you're good enough and bright enough. **Prove it. Don't beg for it.**
 
 People smell desperation faster than anything else (see [Detach](../3-detachment/README.md)). That's why I believe the key to a successful interview comes down to one thing: **confidence.** Not arrogance: confidence that comes from having done the work, and knowing it.
+
+![A stick figure pointing at: work done plus knowing it equals confidence, not arrogance](images/draw-confidence.png)
 
 Change the frame. You're not asking them for a job. **You're showing them you're the best person for it, and if they reject you, they're the ones missing out.**
 
@@ -36,6 +40,8 @@ That's the energy. Neither of them begs.
 You've seen the LinkedIn posts: *"I've been applying for 8 months and I'm losing hope. Please, any opportunity, I'll do anything."*
 
 I understand the feeling behind them. But to a hiring manager, a post like that is a huge red flag. It doesn't say "hire me". It says **"nobody wants me."** And nobody wants to be the first to take a chance on someone everybody else has passed on.
+
+![A begging post, any role any salary, crossed out next to a proving post about 160K airline reviews modelled in dbt](images/draw-begging-proving.png)
 
 | Begging | Proving |
 |---|---|

@@ -15,6 +15,10 @@ An analyst gets paid to help someone make a better decision. Your project should
 - **The takeaway.** This is what separates an analyst from someone who knows Power BI. End with 3 to 5 findings and what you'd recommend: *"Reviews mentioning delays score 2.1 points lower, and delays are 40% of 1-star reviews. If I ran this airline, I'd fix on-time performance before seat comfort."* (Illustration only, don't copy it.) Charts without a conclusion are homework.
 - **Honest limits.** Sample size, bias in the data, what you couldn't answer. Interviewers love this.
 
+![Hand-drawn flow of an analyst project: a question, the SQL, a dashboard, then a takeaway with 3 to 5 findings and a recommendation, highlighted as the step that matters](images/draw-question-to-takeaway.png)
+
+![Hand-drawn dashboard sketch: one big number top-left, a few filters, grey bars with one coloured bar, and a line chart for details below and to the right](images/draw-dashboard-layout.png)
+
 **Where analysts go wrong:** the Superstore dashboard, 15 charts with no story, "insights" that restate the chart ("Sales were highest in Q4"), and no SQL anywhere.
 
 **From my mentees:** three of them built analyst projects on top of my Skytrax warehouse. Same data, but each one picked one airline and one question, and ended with an answer:
@@ -24,6 +28,8 @@ An analyst gets paid to help someone make a better decision. Your project should
 - **[Spirit](https://github.com/MiaTran1112/spirit_airlines_dashboard):** why Spirit's reviews stay low. Mode dashboard.
 
 Another mentee built a [Next.js dashboard and review explorer](https://github.com/nguyentienTCU/Skytrax_Reviews_Dashboard) over the same data. Notice none of them is "Airline reviews analysis". Each is scoped to one airline and one question, and that's what makes them different from each other and from the rest of the pile.
+
+![Hand-drawn diagram: one Skytrax warehouse feeding three mentee dashboards for Delta, Frontier and Spirit, each with its own question, next to a crossed-out generic title "airline reviews analysis"](images/draw-one-airline-one-question.png)
 
 ## Project ideas
 

@@ -12,9 +12,15 @@ A data engineer gets data from where it lives to where it's needed, every day, w
 - **Secrets and auth done properly.** Env vars or a secrets manager, never keys in the repo. OIDC or key-pair auth for CI if you go to the cloud.
 - **Depth on one hard thing.** Streaming (Kafka, Spark, Flink), CDC, a lakehouse (Iceberg, Trino), performance on a big dataset. One hard thing done well beats five tools name-dropped.
 
+![Hand-drawn comparison: running the same day twice with append gives 6 rows including 3 duplicates, while an idempotent load stays at 3 rows](images/draw-idempotent.png)
+
 **Where data engineers go wrong:** a "pipeline" that's one Python script run by hand, full reloads of everything every time, an Airflow DAG with a single task, a Kafka setup with nothing actually streaming, and the same YouTube Spotify/Reddit pipeline everyone else built.
 
+![Hand-drawn pipeline: a crossed-out single script run by hand, versus Airflow scheduling parallel tasks with retries into S3 raw files by date, then Snowflake](images/draw-dag-not-script.png)
+
 **In my projects:** I split Skytrax into separate repos so each one goes deep on one role, tied together by a [project site](https://markphamm.github.io/skytrax_reviews/). [skytrax_reviews_extract_load](https://github.com/MarkPhamm/skytrax_reviews_extract_load) is the DE half: scraping 160K+ reviews with 26 parallel Airflow tasks, S3 staging, Snowflake and Terraform. [skytrax_reviews_transformation](https://github.com/MarkPhamm/skytrax_reviews_transformation) is the AE half: a Kimball star schema with 5 dimensions and 1 fact table, deterministic surrogate keys, slim CI on pull requests, `--defer --favor-state` deploys, OIDC so GitHub Actions never holds an AWS key, and dbt docs hosted on CloudFront ([live dbt docs](https://d38l3fc9bckvbz.cloudfront.net/#!/overview/ba_transformation?g_v=1)). The analyst layer on top is a Mode report, and one of my mentees landed an internship offer with a Mode project on the same airline reviews. For streaming, [local_streaming_pipeline](https://github.com/MarkPhamm/local_streaming_pipeline) takes live Coinbase crypto prices through Kafka, Spark or Flink, into ClickHouse and a live dashboard, all with one `./run.sh`.
+
+![Hand-drawn three-column map of repos: extract_load as the DE half, transformation as the AE half, and local_streaming_pipeline for streaming, each going deep on one role](images/draw-skytrax-split.png)
 
 ## Project ideas
 

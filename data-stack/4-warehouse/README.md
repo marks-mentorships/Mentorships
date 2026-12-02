@@ -14,7 +14,11 @@ The warehouse is where data is stored and queried for analysis. To pick one, and
 | **Writes** | Many small inserts and updates per second | Big batch loads |
 | **Examples** | Postgres, MySQL, SQL Server | Snowflake, BigQuery, Redshift, Databricks SQL, DuckDB, ClickHouse |
 
+![Row-oriented storage keeps each order together; column-oriented storage keeps each column together, so summing revenue reads only the revenue column](images/draw-row-vs-column.png)
+
 **The rule:** OLTP is where data is born (the [source](../1-sources/README.md)). OLAP is where you analyse it. You don't run heavy analytics on the app's production database, because you'd slow down the app. That's why [ingestion](../2-ingestion/README.md) copies it out.
+
+![The app writes to Postgres one order at a time; ingestion copies the data into Snowflake, where analytics runs, instead of querying the app database directly](images/draw-oltp-to-olap.png)
 
 Postgres is fine as a warehouse for a small project. Just know why it's not what companies use at scale, and say so in your README.
 
@@ -28,6 +32,8 @@ Postgres is fine as a warehouse for a small project. Just know why it's not what
 | **Examples** | Snowflake, BigQuery, Redshift | S3 + Parquet | Iceberg or Delta Lake on S3, queried by Trino, Spark or Databricks |
 
 A lakehouse is a good DE project because it makes you assemble the pieces a warehouse hides: storage, a table format, a catalogue and a query engine. For more depth, read [The internals of BigQuery, Snowflake, Databricks and Redshift](https://vutr.substack.com/p/the-internal-of-bigquery-snowflake) and [Build a lakehouse on a laptop](https://vutr.substack.com/p/build-a-lakehouse-on-a-laptop-with).
+
+![A lakehouse stacked as four layers: Trino as the query engine, a catalogue, Iceberg as the table format adding transactions, schema and time travel, and MinIO with Parquet files as storage](images/draw-lakehouse-layers.png)
 
 ## Which one for your project
 

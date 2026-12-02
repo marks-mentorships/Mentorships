@@ -227,3 +227,6 @@ mentorship-payments.csv
 
 # Private mentee resumes, never publish
 resume/mentee_resumes/
+
+# drawing toolchain
+drawing/node_modules/

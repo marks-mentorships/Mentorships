@@ -9,6 +9,8 @@ Recruiters don't read LinkedIn profiles the way you read a resume. They **search
 
 So keywords get you found; **differentiation gets you hired.**
 
+![A recruiter's search results: three identical "Aspiring Data Analyst" headlines, then 50 more, then one specific headline under a violet swipe where the recruiter stops](images/draw-headline-stack.png)
+
 The sections below follow the order they appear on a LinkedIn profile, top to bottom. Each one has a screenshot of the same section on [my profile](https://www.linkedin.com/in/minhbphamm/) (November 2026), so you can see it in practice. Each section ends with a short checklist, and the full [self-review checklist](#self-review-checklist) is at the end.
 
 ---
@@ -33,6 +35,8 @@ Keywords are what you share with every other candidate. Your angle is what you d
 - **An obsession:** the thing you do for fun that happens to be relevant.
 
 If you can't write a single one yet, that's your real to-do list. Go build or do one thing worth talking about before polishing the profile. These facts go into every section below.
+
+![Six kinds of only-me fact around a centre circle: a number, something people use, a community you run, data nobody has, an unusual path, an obsession](images/draw-only-me-facts.png)
 
 **Checklist:**
 
@@ -167,6 +171,8 @@ You can change the title of a featured link, so don't settle for "My GitHub".
 ![The top of my Experience section](images/07-experience.png)
 
 This is where recruiters decide whether you can do the job.
+
+![A struck-out duty line, "responsible for building dashboards", and the better bullet split into action, tool and result, with the result "~6 hours/week saved" highlighted](images/draw-bullet-formula.png)
 
 - **One entry per role, with real dates.** Internships, co-ops, part-time and freelance work all count. List them.
 - **One line of context**, then **2–4 bullets**. Each bullet is *action + tool + result*:
