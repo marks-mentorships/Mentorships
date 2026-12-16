@@ -1,0 +1,83 @@
+# Onboarding: your first day in the mentorship
+
+Welcome in. Do sections 1 to 5 in your first day or two. They take about an hour, and most of it is setup you'd need for a job search anyway. Section 6 is reading for before our first session.
+
+Why it matters: from today, everyone in this Slack (me, the other mentees, anyone I introduce you to) sees your name, photo and title before they read a word you write. A blank grey avatar called "user123" is the minion version of a first impression.
+
+## 1. Set up your Slack profile
+
+Click your photo (bottom left) → **Profile** → **Edit profile**.
+
+- **Full name:** your real first and last name, the same as on LinkedIn and your resume.
+- **Photo:** a clear photo of your face. Use the same one as your LinkedIn and GitHub so people recognise you everywhere.
+- **Title:** the role you're going for, not "student". For example `Analytics Engineer (target) | Junior @ <your school>`. If you don't know your target role yet, put your best guess and we'll fix it together.
+- **Time zone:** set it right, so I don't message you at 3 AM.
+
+Checklist:
+- [ ] Real full name
+- [ ] Real photo, same as LinkedIn
+- [ ] Target role in your title
+- [ ] Correct time zone
+
+## 2. Turn your notifications on
+
+If you miss my messages, you miss the feedback. Make sure Slack can reach you.
+
+Click your photo → **Notifications** → **Edit your working hours**.
+
+![The Notifications menu with "Edit your working hours"](images/01-edit-working-hours.png)
+
+Set **Allow notifications** to **Every day**, **12:00 AM** to **Midnight**, so notifications are never paused.
+
+![Working hours set to every day, 12:00 AM to Midnight](images/02-working-hours.png)
+
+Then install the Slack app on your phone and sign in to this workspace.
+
+Checklist:
+- [ ] Working hours: every day, 12:00 AM to Midnight
+- [ ] Slack installed on your phone and signed in
+
+## 3. Create a GitHub account (or clean up the one you have)
+
+Your GitHub is where you prove what your resume claims. Spotter, the bot in this workspace, also reads it: it posts a weekly commit summary in #all-mentee and DMs you if you go 3 days without one.
+
+- **Username:** your name or close to it (`firstnamelastname`, not `xXcoder2003Xx`). You'll put it on your resume.
+- **Photo:** the same one as Slack and LinkedIn.
+- **Contributions:** in Settings → Public profile, tick **Include private contributions on my profile**, so private work still counts.
+
+Then read the [GitHub profile guide](../github/README.md). Don't try to finish it on day one.
+
+Checklist:
+- [ ] GitHub account with a professional username
+- [ ] Same photo as Slack and LinkedIn
+- [ ] Private contributions shown on your profile
+
+## 4. Introduce yourself
+
+Send me a **direct message** telling me about you. Anything goes, for example:
+
+- **Your goal:** the role you want, and by when.
+- **Where you are now:** school, year, job, what you've built so far.
+- **Your hobbies:** what you do when you're not job hunting.
+- **Anything else:** what you're obsessed with, where you're from, what worries you about the job search.
+
+This isn't small talk. Half of these answers end up being your [competitive advantage](../mentality/4-competitive-advantage/README.md).
+
+## 5. Send me your details (DM, not the channel)
+
+In the same DM, send me:
+
+- [ ] Your LinkedIn profile URL (and send me a connection request)
+- [ ] Your GitHub username
+- [ ] Your email
+- [ ] Your resume as a PDF, as it is today. Don't polish it first; I want to see the starting point.
+
+Your email and resume go to me only. Never post them in a channel.
+
+## 6. Read before our first session
+
+- [ ] **Mentality:** [the whole guide](../mentality/README.md). It's the mindset everything else builds on.
+- [ ] **The Analytics Stack Guidebook:** [the PDF](https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf). How a modern data stack fits together, end to end.
+- [ ] **My guides:** skim the [main README](../README.md) so you know which guides exist. Don't read them all yet.
+
+— Mark Pham
