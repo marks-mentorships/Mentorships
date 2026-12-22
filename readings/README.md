@@ -12,6 +12,13 @@ They're grouped in the order I'd read them. New to data? Start at the top.
   Quick-fire rules for SQL, coding, BI tools and learning in general. CTEs over subqueries, no `t1, t2, t3` aliases, no 3D charts, no stock-prediction projects, and nobody cares about your 100 Coursera certificates.
 - **[SQL roadmap](https://www.facebook.com/share/p/1CVB5P864e/)** · Facebook, Vietnamese
   A complete checklist for learning SQL querying in four levels: beginner (the big 6, joins), intermediate (CTEs, `CASE WHEN`, pivots, NULLs), advanced (window functions, dates, strings) and proficient (recursive CTEs, regex, semi-structured data, Jinja in dbt, query optimisation). My most shared post.
+- **[SQL 101: the roadmap](https://aehandbook.substack.com/p/sql-101-the-roadmap)** · Substack, English
+- **[I don't know what type of SQL to learn](https://aehandbook.substack.com/p/i-dont-know-what-type-of-sql-to-learn)** · Substack, English
+- **[first day retention rate](https://aehandbook.substack.com/p/leetcode-stratascratch-series-first)** · Substack, English
+- **[analyze organization hierarchy](https://aehandbook.substack.com/p/leetcode-series-analyze-organization)** · Substack, English
+- **[gaps and islands 1: one framework](https://aehandbook.substack.com/p/leetcode-series-gaps-and-islands)** · Substack, English
+- **[gaps and islands 2: the SCD2 table](https://aehandbook.substack.com/p/gaps-and-islands-part-2-the-scd2)** · Substack, English
+- **[gaps and islands 3: the row number way](https://aehandbook.substack.com/p/gaps-and-islands-part-3-the-row-number)** · Substack, English
 
 ## 2. Build projects that get you hired
 
@@ -30,6 +37,7 @@ They're grouped in the order I'd read them. New to data? Start at the top.
   The dashboard principles that survive every tool migration. The longer English version of the post above.
 - **[Mode Analytics](https://www.facebook.com/share/p/19ycyUhoyQ/)** · Facebook, Vietnamese
   Why I moved from Power BI to Mode (SQL-native, Python notebooks on top of query results, nothing to install, works on a Mac) and how to connect it to the Xóm Data SQL Server. One of my mentees landed an internship offer with a Mode project on airline reviews.
+- **[a coding agent built my dashboard, not the math](https://aehandbook.substack.com/p/i-let-a-coding-agent-build-my-dashboard)** · Substack, English
 
 ## 4. Analytics engineering
 
@@ -40,10 +48,32 @@ They're grouped in the order I'd read them. New to data? Start at the top.
   2. **[dbt, run by Fivetran](https://markphammm.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-02e)**: using the ingestion vendor as your dbt orchestrator. No dbt Cloud, no Airflow, no server.
   3. **[CDC, and the two numbers that came out wrong](https://markphammm.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-85c)**: changing five rows in Postgres, following them to the reporting tables, and finding out why the revenue was off (soft deletes and hash-based row identity).
 
+**dbt**
+
+- **[dbt 100: the foundations](https://aehandbook.substack.com/p/dbt-100-dbt-foundations)** · Substack, English
+- **[dbt 101: fundamentals](https://aehandbook.substack.com/p/dbt-101-dbt-fundamental)** · Substack, English
+- **[dbt 102: analyses and seeds](https://aehandbook.substack.com/p/dbt-102-dbt-analyses-and-seeds)** · Substack, English
+- **[dbt 201: materializations](https://aehandbook.substack.com/p/dbt-201-dbt-materialization)** · Substack, English
+- **[dbt 202: incremental models](https://aehandbook.substack.com/p/dbt-202-dbt-incremental-model)** · Substack, English
+- **[dbt 203: snapshots](https://aehandbook.substack.com/p/dbt-203-dbt-snapshots)** · Substack, English
+- **[dbt 302: Jinja and macros](https://aehandbook.substack.com/p/dbt-302-dbt-jinja-and-macros)** · Substack, English
+- **[dbt 303: exposures](https://aehandbook.substack.com/p/dbt-303-dbt-exposures)** · Substack, English
+
+**Spark**
+
+- **[TL;DR 1: the basics](https://aehandbook.substack.com/p/all-things-spark-tldr-part-1)** · Substack, English
+- **[TL;DR 2: RDDs](https://aehandbook.substack.com/p/all-things-spark-tldr-part-2-rdd)** · Substack, English
+- **[TL;DR 3: deploys, spark-submit, executors](https://aehandbook.substack.com/p/all-things-spark-tldr-part-3-deploys)** · Substack, English
+- **[TL;DR 4: dynamic allocation, Catalyst, caching](https://aehandbook.substack.com/p/all-things-spark-tldr-part-4-dynamic)** · Substack, English
+- **[TL;DR 5: joins and aggregations](https://aehandbook.substack.com/p/all-things-spark-tldr-part-5-joins)** · Substack, English
+- **[I re-learn Spark (again), part 1](https://aehandbook.substack.com/p/i-re-learn-spark-again-part-1)** · Substack, English
+- **[I re-learn Spark (again), part 2](https://aehandbook.substack.com/p/i-re-learn-spark-again-part-2)** · Substack, English
+
 ## 5. Job search
 
 - **[Resume 101](https://www.facebook.com/share/p/19LZiZWfUK/)** · Facebook, Vietnamese
   The most common resume mistakes I see, including in real applicant pipelines: photo templates instead of a clean (Jake's) resume, uneven margins, links that don't click, empty GitHub links, and bullets that aren't *what you did, how, and the result* in two lines or fewer. A resume is like a dating profile: you get 3–5 seconds. The full version is the [resume guide](../resume/README.md).
+- **[version control your resume](https://aehandbook.substack.com/p/people-version-control-everything)** · Substack, English
 
 ## 6. Set up your machine
 
@@ -53,6 +83,8 @@ They're grouped in the order I'd read them. New to data? Start at the top.
   One repo, four scripts (bootstrap, link, configure, verify) and about twenty minutes from a factory-fresh laptop to a working analytics engineering machine.
 - **[Understanding pip, Poetry and uv](https://markphammm.substack.com/p/understanding-pip-poetry-and-uv)** · Substack, English
   The three Python dependency managers compared on a small pandas + DuckDB + pytest app: lock files, virtual environments, and when to use which.
+- **[my productivity stack](https://aehandbook.substack.com/p/the-productivity-stack-i-actually)** · Substack, English
+- **[an ERD CLI and VS Code extension](https://aehandbook.substack.com/p/i-just-wanted-to-send-someone-an)** · Substack, English
 
 ## 7. Go deeper: free articles from vutr
 

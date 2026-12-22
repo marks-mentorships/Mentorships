@@ -50,7 +50,7 @@ Airflow is the safe bet for job posts. Dagster and Prefect are nicer to learn on
 - **Prefect:** [local_warehouse_pipeline](https://github.com/MarkPhamm/local_warehouse_pipeline) orchestrates the incremental load.
 - **Dagster:** [local_lakehouse_pipeline](https://github.com/MarkPhamm/local_lakehouse_pipeline).
 - **No orchestrator:** in [fivetran_snowflake_dbt_demo](https://github.com/MarkPhamm/fivetran_snowflake_dbt_demo), Fivetran runs the dbt project itself. No dbt Cloud, no Airflow, no server ([part 2 of the series](https://markphammm.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-02e)).
-- **Comparison:** [airflow_vs_dagster](https://github.com/MarkPhamm/airflow_vs_dagster), my notes on the main differences between the two.
+- **Comparison:** airflow_vs_dagster, my notes on the main differences between the two.
 
 ## Common mistakes
 
