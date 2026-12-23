@@ -23,11 +23,11 @@ An analyst gets paid to help someone make a better decision. Your project should
 
 **From my mentees:** three of them built analyst projects on top of my Skytrax warehouse. Same data, but each one picked one airline and one question, and ended with an answer:
 
-- **Delta:** what drives satisfaction in each cabin class. Mode dashboard.
-- **Frontier:** how Frontier compares with other ultra-low-cost airlines. Mode dashboard.
-- **Spirit:** why Spirit's reviews stay low. Mode dashboard.
+- **[Delta](https://github.com/alyssaqle/airline_customer_exp_analysis):** what drives satisfaction in each cabin class. Mode dashboard.
+- **[Frontier](https://github.com/gwenniehub/frontier-reviews-dashboard):** how Frontier compares with other ultra-low-cost airlines. Mode dashboard.
+- **[Spirit](https://github.com/MiaTran1112/spirit_airlines_dashboard):** why Spirit's reviews stay low. Mode dashboard.
 
-Another mentee built a Next.js dashboard and review explorer over the same data. Notice none of them is "Airline reviews analysis". Each is scoped to one airline and one question, and that's what makes them different from each other and from the rest of the pile.
+Another mentee built a [Next.js dashboard and review explorer](https://github.com/nguyentienTCU/Skytrax_Reviews_Dashboard) over the same data. Notice none of them is "Airline reviews analysis". Each is scoped to one airline and one question, and that's what makes them different from each other and from the rest of the pile.
 
 ![Hand-drawn diagram: one Skytrax warehouse feeding three mentee dashboards for Delta, Frontier and Spirit, each with its own question, next to a crossed-out generic title "airline reviews analysis"](images/draw-one-airline-one-question.png)
 
