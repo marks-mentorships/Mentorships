@@ -77,7 +77,7 @@ Go through these and write down everything that applies, even if it feels small 
 
 None of these is "knows SQL and Python". Every candidate claims that. These are mine.
 
-**Mia Tran, one of my mentees:** she went to **Smith College on a full ride**. A full scholarship to a selective US college means someone already compared her with a lot of strong applicants and picked her. That's a signal most of the people she's competing with simply don't have, and it belongs at the top of how she presents herself, not buried in her Education section.
+**One of my mentees:** she went to **a selective US college on a full ride**. A full scholarship like that means someone already compared her with a lot of strong applicants and picked her. That's a signal most of the people she's competing with simply don't have, and it belongs at the top of how she presents herself, not buried in her Education section.
 
 Your list will look different. That's the point.
 

@@ -32,3 +32,8 @@ Eleven ideas, each in its own page. Start with 0, the reality of the market, the
 - **Spotting BS** protects all of it: you don't waste your effort following bad advice just because someone loud gave it.
 
 Find your advantage and keep pushing it further, and you have something worth showing. Don't be a minion, and people notice it. Play it like poker and prove it with confidence, and you get through the door. Detachment keeps you steady enough to do all of it.
+
+## More from Mark
+
+- **Free courses, comics and cheat sheets:** [marklearndata.com](https://marklearndata.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)
+- **1:1 mentorship:** [markmentorship.com](https://markmentorship.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)

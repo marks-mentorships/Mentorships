@@ -35,4 +35,9 @@ The [Mentality](mentality/README.md) guide goes deeper on this, plus the other i
 3. Use the checklist at the bottom of the guide to self-review, including the copy-paste test on every line.
 4. Send it to me for review only after the checklist passes. We'll spend our session on the hard parts, not typos.
 
+## More from Mark
+
+- **Free courses, comics and cheat sheets:** [marklearndata.com](https://marklearndata.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)
+- **1:1 mentorship:** [markmentorship.com](https://markmentorship.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)
+
 — Mark Pham

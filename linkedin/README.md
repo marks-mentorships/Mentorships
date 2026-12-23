@@ -384,3 +384,8 @@ Go through this before you send me your profile.
 
 - [ ] **Copy-paste test:** no line on my profile could be pasted unchanged into 1,000 other profiles.
 - [ ] I read the whole profile out loud and fixed every typo.
+
+## More from Mark
+
+- **Free courses, comics and cheat sheets:** [marklearndata.com](https://marklearndata.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)
+- **1:1 mentorship:** [markmentorship.com](https://markmentorship.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)

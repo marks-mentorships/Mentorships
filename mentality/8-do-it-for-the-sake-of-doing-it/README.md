@@ -8,7 +8,7 @@ Do things out of curiosity, and help people, even when it's free. **It pays out 
 
 - I **write for free:** my [Substack](https://substack.com/@markphammm) and my posts in [Xóm Data](https://www.facebook.com/groups/xomdata).
 - I **collaborate with Vu Trinh for free** on [vutr](https://vutr.substack.com).
-- I **help Tam Mai for free.**
+- I **help one of my mentees for free.**
 - I **review resumes for free** every week in Xóm Data.
 - I **mentor**, and this whole repo is free.
 
