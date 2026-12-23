@@ -74,10 +74,17 @@ In the same DM, send me:
 
 Your email and resume go to me only. Never post them in a channel.
 
+I keep your name, GitHub username, Slack ID and LinkedIn URL in a private roster so Spotter can send you reminders. Nothing about you is published without asking you first. You can ask me to remove you at any time.
+
 ## 6. Read before our first session
 
 - [ ] **Mentality:** [the whole guide](../mentality/README.md). It's the mindset everything else builds on.
 - [ ] **The Analytics Stack Guidebook:** [the PDF](https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf). How a modern data stack fits together, end to end.
 - [ ] **My guides:** skim the [main README](../README.md) so you know which guides exist. Don't read them all yet.
+
+## More from Mark
+
+- **Free courses, comics and cheat sheets:** [marklearndata.com](https://marklearndata.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)
+- **1:1 mentorship:** [markmentorship.com](https://markmentorship.com/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook)
 
 — Mark Pham
