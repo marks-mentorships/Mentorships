@@ -1,10 +1,25 @@
 """Run with `python3 spotter/test_tracker.py` (prints ok) or `python -m pytest spotter/`."""
-from datetime import date, datetime, timedelta
+from contextlib import redirect_stdout
+from datetime import date, datetime, timedelta, timezone
+from unittest.mock import patch
 
+import io
 import json
 import os
+import sys
 
-from tracker import mention, nudge_message, payment_targets, roster_message, to_nudge, weekly_message
+import tracker
+from tracker import (
+    DAILY_REMINDERS,
+    mention,
+    next_9pm,
+    nudge_message,
+    payment_targets,
+    roster_message,
+    to_nudge,
+    weekly_message,
+    welcome_message,
+)
 
 
 def contrib(n, repos=(), days=(), prs=0, reviews=0, issues=0):
@@ -78,6 +93,138 @@ def test_nudge_names_the_account_and_the_days():
     assert nudge_message({"github": "x"}, None).startswith("A year with nothing on ")
 
 
+def utc(*args):
+    return datetime(*args, tzinfo=timezone.utc)
+
+
+def test_next_9pm_central():
+    # winter: 9 PM CST is 03:00 UTC
+    assert next_9pm(utc(2026, 12, 23, 9, 43)) == utc(2026, 12, 24, 3), "a 3:43 AM run sends that evening"
+    assert next_9pm(utc(2026, 12, 24, 3, 30)) == utc(2026, 12, 25, 3), "a 9:30 PM run sends the next evening"
+    # summer: 9 PM CDT is 02:00 UTC
+    assert next_9pm(utc(2026, 7, 1, 12)) == utc(2026, 7, 2, 2)
+    assert f"{next_9pm(utc(2026, 7, 1, 12)):%a %I:%M %p %Z}" == "Wed 09:00 PM CDT"
+    # the clocks go forward on Sunday Mar 8 2026
+    assert next_9pm(utc(2026, 3, 7, 18)) == utc(2026, 3, 8, 3), "Saturday noon CST: Saturday 9 PM CST"
+    assert next_9pm(utc(2026, 3, 8, 4)) == utc(2026, 3, 9, 2), "Saturday 10 PM CST: Sunday 9 PM CDT, 23 hours on"
+    assert next_9pm(utc(2026, 3, 8, 18)) == utc(2026, 3, 9, 2), "Sunday 1 PM CDT: Sunday 9 PM CDT"
+    # and back on Sunday Nov 1 2026
+    assert next_9pm(utc(2026, 10, 31, 18)) == utc(2026, 11, 1, 2), "Saturday 1 PM CDT: Saturday 9 PM CDT"
+    assert next_9pm(utc(2026, 11, 1, 3)) == utc(2026, 11, 2, 3), "Saturday 10 PM CDT: Sunday 9 PM CST, 24 hours on"
+    assert next_9pm(utc(2026, 11, 1, 18)) == utc(2026, 11, 2, 3), "Sunday noon CST: Sunday 9 PM CST"
+    # in the last 10 minutes tonight's messages are left alone, so the run aims for tomorrow
+    assert next_9pm(utc(2026, 12, 24, 2, 49)) == utc(2026, 12, 24, 3)
+    assert next_9pm(utc(2026, 12, 24, 2, 51)) == utc(2026, 12, 25, 3)
+
+
+def run_daily(results, now, pages, gone=()):
+    """schedule_daily against a fake Slack that holds `pages` of pending messages: (calls it made, what it printed).
+
+    Deleting an ID in `gone` fails the way Slack fails for a message it has already sent.
+    """
+    calls, out = [], io.StringIO()
+
+    def fake_slack(method, **payload):
+        calls.append((method, payload))
+        if payload.get("scheduled_message_id") in gone:
+            raise SystemExit("Slack error: invalid_scheduled_message_id")
+        return pages[payload.get("cursor")] if method == "chat.scheduledMessages.list" else {"ok": True}
+
+    with patch.object(tracker, "slack", fake_slack), patch.dict(os.environ, {"SLACK_CHANNEL": "C1"}), redirect_stdout(out):
+        tracker.schedule_daily(results, now)
+    return [call for call in calls if call[0] != "chat.scheduledMessages.list"], out.getvalue()
+
+
+def test_daily_run_schedules_for_9pm_and_replaces_pending():
+    tonight = int(utc(2026, 11, 6, 3).timestamp())  # Thu Nov 5, 9 PM CST
+    results = [(a, contrib(0, days=[ago(1)])), (b, contrib(0, days=[ago(3)])), (c, None)]
+    pages = {  # an earlier run today left a reminder and a nudge, on two pages of Slack's list
+        None: {"scheduled_messages": [{"id": "Q1", "channel_id": "C1", "post_at": tonight}], "response_metadata": {"next_cursor": "p2"}},
+        "p2": {"scheduled_messages": [{"id": "Q2", "channel_id": "D9", "post_at": tonight}], "response_metadata": {"next_cursor": ""}},
+    }
+    calls, out = run_daily(results, utc(2026, 11, 5, 9, 43), pages)  # GitHub started the 03:00 UTC run at 3:43 AM Central
+    assert calls[:2] == [
+        ("chat.deleteScheduledMessage", {"channel": "C1", "scheduled_message_id": "Q1"}),
+        ("chat.deleteScheduledMessage", {"channel": "D9", "scheduled_message_id": "Q2"}),
+    ], "the earlier run's messages are dropped first"
+    assert [method for method, _ in calls[2:]] == ["chat.scheduleMessage"] * 2, "nothing is sent on the spot"
+    assert all(payload["post_at"] == tonight for _, payload in calls[2:])
+    reminder, nudge = calls[2][1], calls[3][1]
+    assert reminder["channel"] == "C1" and reminder["text"] in DAILY_REMINDERS
+    assert nudge["channel"] == "U2" and nudge["text"].startswith("3 days with nothing on "), "only the mentee on day 3"
+    assert "sending at Thu Nov 05 09:00 PM CST" in out
+
+    # a second run the same day picks the same reminder line, the next day's run another
+    empty = {None: {"scheduled_messages": []}}
+    assert run_daily(results, utc(2026, 11, 5, 20), empty)[0][0][1] == reminder
+    assert run_daily(results, utc(2026, 11, 6, 20), empty)[0][0][1]["text"] != reminder["text"]
+
+    # a pending message Slack won't delete any more doesn't stop the evening's messages
+    calls, out = run_daily(results, utc(2026, 11, 5, 9, 43), pages, gone={"Q1"})
+    assert [method for method, _ in calls] == ["chat.deleteScheduledMessage"] * 2 + ["chat.scheduleMessage"] * 2
+    assert "Q1 not deleted" in out
+
+    # a roster entry that can't be read fails the run before anything in Slack is touched
+    bad, touched = [({"github": "x", "slack": "U8", "joined": "last week"}, contrib(0))], []
+    with patch.object(tracker, "slack", lambda *a, **k: touched.append(a)), patch.dict(os.environ, {"SLACK_CHANNEL": "C1"}):
+        try:
+            tracker.schedule_daily(bad, utc(2026, 11, 5, 9, 43))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("a joined date that isn't YYYY-MM-DD should fail the run")
+    assert touched == []
+
+    # 2 minutes before 9 PM: tonight's messages stay and the new ones are for tomorrow
+    calls, out = run_daily(results, utc(2026, 11, 6, 2, 58), {None: pages[None] | {"response_metadata": {}}})
+    assert [method for method, _ in calls] == ["chat.scheduleMessage"], "nothing deleted, and nobody is on a nudge day tomorrow"
+    assert calls[0][1]["post_at"] == tonight + 24 * 3600
+    assert "sending at Fri Nov 06 09:00 PM CST" in out
+
+
+def run_main(*argv, token=None):
+    """tracker.main() from the command line with a fake Slack: (calls it made, what it printed)."""
+    calls, out = [], io.StringIO()
+    env = {"SLACK_BOT_TOKEN": token} if token else {}
+    with patch.object(tracker, "slack", lambda method, **payload: calls.append((method, payload))), \
+            patch.object(sys, "argv", ["tracker.py", *argv]), patch.dict(os.environ, env), redirect_stdout(out):
+        if not token:
+            os.environ.pop("SLACK_BOT_TOKEN", None)
+        tracker.main()
+    return calls, out.getvalue()
+
+
+def test_welcome():
+    text = welcome_message({"github": "new", "slack": "U9"})
+    assert "<https://github.com/new|github.com/new>" in text, "names the account it reads"
+    assert "Include private contributions on my profile" in text and "Go 3 days with nothing" in text
+    assert "Send Mark your GitHub username" in welcome_message({"github": None, "slack": "U9"})
+
+    with open(os.path.join(os.path.dirname(__file__), "mentees.json")) as f:
+        on_roster = next(m for m in json.load(f) if m.get("slack"))
+    # without a token it prints the text and sends nothing
+    calls, out = run_main("welcome", on_roster["slack"])
+    assert calls == [] and out.startswith("Welcome. I'm Spotter") and "nothing sent" in out
+    # with one it DMs that mentee right away
+    calls, out = run_main("welcome", on_roster["slack"], token="xoxb-test")
+    assert calls == [("chat.postMessage", {"channel": on_roster["slack"], "text": welcome_message(on_roster)})]
+    # a Slack ID that isn't on the roster is refused, and so is a missing one
+    for argv in (["welcome", "U123"], ["welcome", ""], ["welcome"]):
+        try:
+            run_main(*argv, token="xoxb-test")
+        except SystemExit as e:
+            assert "mentees.json" in str(e)
+        else:
+            raise AssertionError(f"{argv} should be refused")
+
+
+def test_weekly_and_payment_still_post_right_away():
+    calls = []
+    with patch.object(tracker, "slack", lambda method, **payload: calls.append((method, payload))):
+        tracker.post("C1", "hi")
+    assert calls == [("chat.postMessage", {"channel": "C1", "text": "hi"})]
+
+
 def test_weekly():
     msg = weekly_message(
         [(b, contrib(0)), (a, contrib(5, [("a/x", 4), ("a/y", 1)], ["2026-10-28", "2026-10-30", "2026-11-01"])), (c, None)],
@@ -146,6 +293,7 @@ def test_roster():
     with open(os.path.join(os.path.dirname(__file__), "mentees.json")) as f:
         real = json.load(f)
     assert len(roster_message(real)[1][1]["rows"]) == len(real) + 1
+    assert all(date.fromisoformat(m["joined"]) for m in real if m.get("joined")), "joined is a YYYY-MM-DD date"
 
 
 def test_payment():

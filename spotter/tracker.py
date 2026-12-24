@@ -1,17 +1,20 @@
 """Post mentees' GitHub activity to Slack.
 
-`python tracker.py daily`  : channel reminder to commit, and DM anyone with no commits in 3 days.
+`python tracker.py daily`  : schedule the 9 PM Central channel reminder to commit, and a DM to anyone gone quiet
+                             (3, 5 and 7 days with no contribution, then once a week).
 `python tracker.py weekly` : per-mentee summary of the last 7 days.
 `python tracker.py roster` : the mentees.json roster as a table in the channel.
 `python tracker.py payment`: DM every mentee a payment reminder (runs on the 15th).
+`python tracker.py welcome <Slack ID>`: DM one mentee on the roster what Spotter reads and when it nudges.
 
-Roster posts are skipped (and the payload printed) when SLACK_BOT_TOKEN is unset, so it's a dry run.
+Roster, payment and welcome are skipped (and what would go out is printed) when SLACK_BOT_TOKEN is unset, so it's a dry run.
 """
 import json
 import os
 import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -115,6 +118,28 @@ def nudge_message(m, days):
     return NUDGE.format(silent="A year" if days is None else f"{days} days", github=m["github"])
 
 
+WELCOME = (
+    "Welcome. I'm Spotter, the bot that watches your reps on GitHub.\n\n"
+    "• *What I read:* {reads}\n"
+    "• *Private repos:* in GitHub Settings → Public profile, tick *Include private contributions on my profile*, "
+    "or that work is invisible to me.\n"
+    "• *Every evening, 9 PM Central:* a reminder in #all-mentee to commit.\n"
+    "• *Go 3 days with nothing* and I DM you. Again on day 5 and day 7, then once a week until you push.\n"
+    "• *Sundays:* everyone's week in #all-mentee."
+)
+
+
+def welcome_message(m):
+    """A new mentee's first DM: what Spotter reads and when it speaks up."""
+    gh = m.get("github")
+    if not gh:  # the daily and weekly runs skip a mentee without a handle
+        return WELCOME.format(reads="nothing yet. Send Mark your GitHub username so your work counts.")
+    return WELCOME.format(
+        reads=f"the contribution graph on <https://github.com/{gh}|github.com/{gh}>. "
+        "Commits on a default branch, pull requests, reviews and issues all count. Wrong account? Tell Mark."
+    )
+
+
 def mention(m):
     """Slack @-mention, or the roster name when there's no ID or it's not a member ID (D/C/G).
 
@@ -212,12 +237,9 @@ def payment_targets(mentees):
     return targets
 
 
-def post(channel, text, blocks=None):
-    payload = {"channel": channel, "text": text}
-    if blocks:
-        payload["blocks"] = blocks
+def slack(method, **payload):
     req = urllib.request.Request(
-        "https://slack.com/api/chat.postMessage",
+        f"https://slack.com/api/{method}",
         json.dumps(payload).encode(),
         {"Authorization": f"Bearer {os.environ['SLACK_BOT_TOKEN']}", "Content-Type": "application/json; charset=utf-8"},
     )
@@ -225,6 +247,70 @@ def post(channel, text, blocks=None):
         resp = json.load(r)
     if not resp["ok"]:  # Slack returns HTTP 200 even on errors
         raise SystemExit(f"Slack error: {resp['error']}")
+    return resp
+
+
+def post(channel, text, blocks=None, at=None):
+    """Send now, or leave it with Slack to send at Unix time `at`."""
+    payload = {"channel": channel, "text": text}
+    if blocks:
+        payload["blocks"] = blocks
+    if at:
+        payload["post_at"] = at
+    slack("chat.scheduleMessage" if at else "chat.postMessage", **payload)
+
+
+def next_9pm(now):
+    """The next 21:00 in Chicago that is more than 10 minutes away.
+
+    GitHub starts a scheduled run hours late, so the daily run only schedules and Slack delivers on time.
+    The margin is there because Slack can't delete a scheduled message in its last minute.
+    """
+    local = (now + timedelta(minutes=10)).astimezone(ZoneInfo("America/Chicago"))
+    slot = local.replace(hour=21, minute=0, second=0, microsecond=0)
+    return slot if slot > local else slot + timedelta(days=1)
+
+
+def pending():
+    """Every message this token has scheduled that Slack hasn't sent yet."""
+    found, args = [], {}
+    while True:
+        page = slack("chat.scheduledMessages.list", **args)
+        found += page["scheduled_messages"]
+        cursor = (page.get("response_metadata") or {}).get("next_cursor")
+        if not cursor:
+            return found
+        args = {"cursor": cursor}
+
+
+def schedule_daily(results, now):
+    """Leave tonight's channel reminder and nudges with Slack, replacing what an earlier run left there.
+
+    The workflow runs this several times a day, so what goes out at 9 PM comes from the latest look at GitHub.
+    """
+    slot = next_9pm(now)
+    at = int(slot.timestamp())
+    # Worked out before Slack is touched, so a bad roster entry can't cost the evening its messages.
+    channel, due = os.environ["SLACK_CHANNEL"], to_nudge(results, slot.date())
+    # Only this mode schedules, so every pending message is an earlier daily run's.
+    for s in pending():
+        if int(s["post_at"]) < at:  # goes out within minutes: leave it
+            continue
+        try:
+            slack("chat.deleteScheduledMessage", channel=s["channel_id"], scheduled_message_id=s["id"])
+        except SystemExit as e:  # Slack says it is already sent or gone, so there is nothing to replace
+            print(f"pending message {s['id']} not deleted: {e}")
+    print(f"sending at {slot:%a %b %d %I:%M %p %Z}")
+    post(channel, DAILY_REMINDERS[slot.toordinal() % len(DAILY_REMINDERS)], at=at)
+    for m, days in due:
+        if not m.get("slack"):
+            print(f"no Slack ID for {m['github']}, skipping nudge")
+            continue
+        print(f"nudging {m['github']} via {m['slack']}, silent days: {f'{WINDOW}+' if days is None else days}")
+        try:
+            post(m["slack"], nudge_message(m, days), at=at)  # a user ID (or a DM channel ID) = DM from the app
+        except (Exception, SystemExit) as e:
+            print(f"nudge to {m['github']} failed: {e}")  # one bad channel shouldn't stop the rest
 
 
 def main():
@@ -259,6 +345,21 @@ def main():
                 print(f"payment reminder to {m['name']} failed: {e}")  # keep going for the rest
         return
 
+    if mode == "welcome":
+        sid = sys.argv[2] if len(sys.argv) > 2 else ""
+        with open(os.path.join(os.path.dirname(__file__), "mentees.json")) as f:
+            # Only someone on the roster can be welcomed, so a mistyped ID never DMs a stranger.
+            m = next((m for m in json.load(f) if sid and m.get("slack") == sid), None)
+        if not m:
+            raise SystemExit(f"welcome needs the Slack ID of someone in mentees.json, got {sid!r}")
+        text = welcome_message(m)
+        print(text)
+        if not os.environ.get("SLACK_BOT_TOKEN"):
+            print("\n(dry run: SLACK_BOT_TOKEN not set, nothing sent)")
+            return
+        post(sid, text)
+        return
+
     with open(os.path.join(os.path.dirname(__file__), "mentees.json")) as f:
         # Slack is only needed to DM someone; a missing ID still gets them into the weekly summary.
         mentees = [m for m in json.load(f) if m.get("github")]
@@ -273,16 +374,7 @@ def main():
         post(os.environ["SLACK_CHANNEL"], text)
         return
 
-    post(os.environ["SLACK_CHANNEL"], DAILY_REMINDERS[until.toordinal() % len(DAILY_REMINDERS)])
-    for m, days in to_nudge(results, until.date()):
-        if not m.get("slack"):
-            print(f"no Slack ID for {m['github']}, skipping nudge")
-            continue
-        print(f"nudging {m['github']} via {m['slack']}, silent days: {f'{WINDOW}+' if days is None else days}")
-        try:
-            post(m["slack"], nudge_message(m, days))  # a user ID (or a DM channel ID) = DM from the app
-        except (Exception, SystemExit) as e:
-            print(f"nudge to {m['github']} failed: {e}")  # one bad channel shouldn't stop the rest
+    schedule_daily(results, datetime.now(timezone.utc))
 
 
 if __name__ == "__main__":
