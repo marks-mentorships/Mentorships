@@ -1,6 +1,6 @@
-# Orchestration: run it without you
+*Part of the [data stack guide](../README.md) · Previous: [6. Serving](../6-serving/README.md) · Next: the [projects guide](../../projects/README.md)*
 
-← Back to the [data stack guide](../README.md)
+# Orchestration: run it without you
 
 Orchestration runs every step of the pipeline in the right order, on a schedule, with retries, and tells you when something fails. It's the difference between a pipeline and a set of scripts you run by hand.
 
@@ -62,3 +62,5 @@ Airflow is the safe bet for job posts. Dagster and Prefect are nicer to learn on
 **Practise this:** the [Airflow course](https://marklearndata.com/courses/airflow/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) (for mentees; the [comic](https://marklearndata.com/comics/airflow/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) and [cheat sheet](https://marklearndata.com/pdfs/airflow-cheatsheet.pdf) are open to everyone).
 
 — Mark Pham
+
+*Part of the [data stack guide](../README.md) · Previous: [6. Serving](../6-serving/README.md) · Next: the [projects guide](../../projects/README.md)*

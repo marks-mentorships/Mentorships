@@ -1,6 +1,6 @@
-# Transformation: from raw to trusted
+*Part of the [data stack guide](../README.md) · Previous: [4. Warehouse](../4-warehouse/README.md) · Next: [6. Serving](../6-serving/README.md)*
 
-← Back to the [data stack guide](../README.md)
+# Transformation: from raw to trusted
 
 Transformation is the **T** in ELT: turning raw data into tables people can use and trust. It happens inside the warehouse, in SQL, and today that almost always means **dbt**. It's the analytics engineer's layer. If you're new to it, read [Why is dbt so popular?](https://vutr.substack.com/p/why-is-dbt-so-popular) first.
 
@@ -44,7 +44,7 @@ Every model has one job. If a model is 400 lines long, it's three models.
 
 ## In my projects
 
-- **[skytrax_reviews_transformation](https://github.com/MarkPhamm/skytrax_reviews_transformation):** a Kimball star schema with 5 dimensions and 1 fact table, deterministic surrogate keys, an incremental fact, slim CI on pull requests, and [hosted dbt docs](https://d38l3fc9bckvbz.cloudfront.net/#!/overview/ba_transformation?g_v=1).
+- **[skytrax_reviews_transformation](https://github.com/MarkPhamm/skytrax_reviews_transformation):** a Kimball star schema with 5 dimensions and 1 fact table, deterministic surrogate keys, an incremental fact, slim CI on pull requests, and dbt docs generated on every deploy ([lineage graph](https://github.com/MarkPhamm/skytrax_reviews_transformation/blob/main/assets/dbt/dbt_docs_lineage.png)).
 - **[fivetran_snowflake_dbt_demo](https://github.com/MarkPhamm/fivetran_snowflake_dbt_demo):** I changed five rows in Postgres and followed them to the reporting tables, and found out why revenue came out wrong: soft deletes and hash-based row identity. The story is in [part 3 of the series](https://markphammm.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-85c).
 
 ## Common mistakes
@@ -58,3 +58,5 @@ Every model has one job. If a model is 400 lines long, it's three models.
 **Practise this:** the [Data modeling course](https://marklearndata.com/courses/data-modeling/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/data-modeling/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/data-modeling-cheatsheet.pdf)), then the [dbt course](https://marklearndata.com/courses/dbt/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) (for mentees; the [comic](https://marklearndata.com/comics/dbt/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) and [cheat sheet](https://marklearndata.com/pdfs/dbt-cheatsheet.pdf) are open to everyone).
 
 — Mark Pham
+
+*Part of the [data stack guide](../README.md) · Previous: [4. Warehouse](../4-warehouse/README.md) · Next: [6. Serving](../6-serving/README.md)*

@@ -1,6 +1,6 @@
-# Warehouse: OLTP, OLAP and the lakehouse
+*Part of the [data stack guide](../README.md) · Previous: [3. Landing](../3-landing/README.md) · Next: [5. Transformation](../5-transformation/README.md)*
 
-← Back to the [data stack guide](../README.md)
+# Warehouse: OLTP, OLAP and the lakehouse
 
 The warehouse is where data is stored and queried for analysis. To pick one, and to answer the interview question "why not just use Postgres?", you need to know the difference between the two kinds of database.
 
@@ -70,3 +70,5 @@ Watch the bill. Set a budget alert or auto-suspend before you load anything into
 **Practise this:** the [SQL course](https://marklearndata.com/courses/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/sql-cheatsheet.pdf)), on DuckDB, then the [Snowflake course](https://marklearndata.com/courses/snowflake/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/snowflake/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/snowflake-cheatsheet.pdf)), on your own trial account.
 
 — Mark Pham
+
+*Part of the [data stack guide](../README.md) · Previous: [3. Landing](../3-landing/README.md) · Next: [5. Transformation](../5-transformation/README.md)*

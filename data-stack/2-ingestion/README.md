@@ -1,6 +1,6 @@
-# Ingestion: getting data in
+*Part of the [data stack guide](../README.md) · Previous: [1. Sources](../1-sources/README.md) · Next: [3. Landing](../3-landing/README.md)*
 
-← Back to the [data stack guide](../README.md)
+# Ingestion: getting data in
 
 Ingestion is the **E** and the **L** in ELT: extract data from the source, load it into your platform. It sounds like the boring part. It's where most pipelines break, and it's where most "end-to-end" student projects cheat, with a CSV downloaded once by hand.
 
@@ -58,3 +58,5 @@ Ingestion is the **E** and the **L** in ELT: extract data from the source, load 
 **Practise this:** the [Ingestion course](https://marklearndata.com/courses/ingestion/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/ingestion/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/ingestion-cheatsheet.pdf)): retries, incremental loads, late and deleted rows. For Kafka, the [Streaming course](https://marklearndata.com/courses/streaming/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/streaming/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/streaming-cheatsheet.pdf)).
 
 — Mark Pham
+
+*Part of the [data stack guide](../README.md) · Previous: [1. Sources](../1-sources/README.md) · Next: [3. Landing](../3-landing/README.md)*

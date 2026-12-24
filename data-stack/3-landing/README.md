@@ -1,6 +1,6 @@
-# Landing: keep the raw data
+*Part of the [data stack guide](../README.md) · Previous: [2. Ingestion](../2-ingestion/README.md) · Next: [4. Warehouse](../4-warehouse/README.md)*
 
-← Back to the [data stack guide](../README.md)
+# Landing: keep the raw data
 
 The landing zone (also called raw, bronze or staging storage) holds data **exactly as it arrived**, before anyone touches it. It's the cheapest insurance in the whole stack. When a model is wrong, a parser breaks or the business changes a definition, you rebuild from here instead of re-pulling from the source. Sometimes the source is gone and re-pulling isn't an option.
 
@@ -51,3 +51,5 @@ Many teams use both: files in object storage, then `COPY INTO` a raw schema in t
 **Practise this:** read [The raw layer](https://marklearndata.com/courses/capstone/lessons/stage1/raw_layer.html?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), then build one in Stage 1 of the [Capstone course](https://marklearndata.com/courses/capstone/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/capstone/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/capstone-cheatsheet.pdf)).
 
 — Mark Pham
+
+*Part of the [data stack guide](../README.md) · Previous: [2. Ingestion](../2-ingestion/README.md) · Next: [4. Warehouse](../4-warehouse/README.md)*

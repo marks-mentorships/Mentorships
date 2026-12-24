@@ -1,6 +1,6 @@
-# Serving: dashboards and BI tools
+*Part of the [data stack guide](../README.md) · Previous: [5. Transformation](../5-transformation/README.md) · Next: [7. Orchestration](../7-orchestration/README.md)*
 
-← Back to the [data stack guide](../README.md)
+# Serving: dashboards and BI tools
 
 "Power BI or Tableau?" is the question I get asked most, and it's the wrong question. Companies migrate BI tools every few years. The dashboard principles (one question per page, the most important number first, no 3D charts, a takeaway at the end) survive every migration. Learn those first; the tool is the easy part. The long version is [Power BI or Tableau? Wrong question.](https://markphammm.substack.com/p/power-bi-or-tableau-wrong-question)
 
@@ -48,3 +48,5 @@ That said, you have to pick something for your project. Here's how I'd choose.
 **Practise this:** the [Dashboards and metrics course](https://marklearndata.com/courses/dashboards/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/dashboards/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/dashboards-cheatsheet.pdf)). Its last stage teaches you to judge a BI tool.
 
 — Mark Pham
+
+*Part of the [data stack guide](../README.md) · Previous: [5. Transformation](../5-transformation/README.md) · Next: [7. Orchestration](../7-orchestration/README.md)*
