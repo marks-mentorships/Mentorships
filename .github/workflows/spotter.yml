@@ -21,8 +21,9 @@ jobs:
   spotter:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Two daily runs at once would both schedule the evening messages, so runs of one kind wait their turn.
-    concurrency: spotter-${{ inputs.mode || github.event.schedule }}
+    # Two daily runs at once would both schedule the evening messages, so runs of one mode wait their turn.
+    # Same expression as MODE below.
+    concurrency: spotter-${{ inputs.mode || (github.event.schedule == '0 15 * * 0' && 'weekly') || (github.event.schedule == '0 15 15 * *' && 'payment') || 'daily' }}
     steps:
       - uses: actions/checkout@v4
       - run: python spotter/tracker.py "$MODE" "$SLACK_ID"
