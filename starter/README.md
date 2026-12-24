@@ -5,7 +5,7 @@ Three files to copy, so you don't start from a blank page. **Copy the structure,
 | File | What you get | How to open it |
 |---|---|---|
 | [applications.csv](applications.csv) | An application tracker that works out your three funnel rates | Google Sheets: **File → Import → Upload**. In Excel, save it as `.xlsx`, or the rates stop updating |
-| [brag-doc.md](brag-doc.md) | A brag document: everything you shipped, and one table per project | Google Docs: select the text, copy, paste. Or keep the file in a private repo |
+| [brag-doc.md](brag-doc.md) | A brag document: everything you shipped, and one table per project | Google Docs: select the text on the page (don't use the copy icon), copy, paste. Or keep the file in a private repo |
 | [Firstname_Lastname_Resume.tex](Firstname_Lastname_Resume.tex) | A one-page LaTeX resume | [Overleaf](https://www.overleaf.com): **New Project → Blank Project**, paste it over the text that's there, press **Recompile** |
 
 To get a file, click it. At the top right, next to **Raw**, one icon copies it and one downloads it. **Don't fork this repo for it:** a fork of a public repo is public, and these files will hold your phone number and every company you applied to.
