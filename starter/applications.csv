@@ -1,0 +1,11 @@
+Funnel stage,Rate in %,"If it is low after 30-50 applications, fix this",,,,,,,
+Applications to replies,=100*(COUNTA(G6:G1000)-1)/(COUNTA(F6:F1000)-1),Resume and LinkedIn: the first 5 seconds,,,,,,,
+Replies to interviews,=100*(COUNTA(H6:H1000)-1)/(COUNTA(G6:G1000)-1),Fit: the right level and the keywords of the job,,,,,,,
+Interviews to offers,=100*(COUNTA(I6:I1000)-1)/(COUNTA(H6:H1000)-1),"Interview prep: confidence, and what you know about that team",,,,,,,
+,,,,,,,,,
+Company,Role,Link to the post,Swipe or Super Like,Referral from,Applied on,Replied on,Interview on,Offer on,Notes
+SAMPLE 1,Junior Data Analyst,https://example.com/job-1,Swipe,,2026-11-02,,,,Invented row. No answer yet: the dates stay empty
+SAMPLE 2,BI Analyst Intern,https://example.com/job-2,Swipe,,2026-11-02,2026-11-09,,,Invented row. Recruiter asked when I graduate
+SAMPLE 3,Analytics Engineer Intern,https://example.com/job-3,Super Like,Friend from the SQL group,2026-11-04,2026-11-06,2026-11-13,2026-11-27,Invented row. Resume tailored to their post
+SAMPLE 4,Data Analyst,https://example.com/job-4,Swipe,,2026-11-05,,,,Invented row. Rejected on 2026-11-12. A no is not a reply
+SAMPLE 5,Junior Data Engineer,https://example.com/job-5,Swipe,,2026-11-06,,,,Invented row. Delete all 5 samples before you start

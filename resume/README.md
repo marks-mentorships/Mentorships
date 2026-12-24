@@ -37,6 +37,8 @@ You can't write strong bullets from memory six months later. Keep a running list
 
 ![Page 1 of my long-form experience document](images/06-experience-doc.png)
 
+**Start yours today:** copy [brag-doc.md](../starter/brag-doc.md) from the [starter kit](../starter/README.md). It has both layers.
+
 My one-page resume is a **selection** from these, not a summary written from scratch. When I apply to a specific role, I pick the bullets that match the job description. I never invent new ones.
 
 ### Find your only-me facts
@@ -55,7 +57,7 @@ You can write a great resume in Word or Google Docs; my junior-year resume was a
 - **Tailoring is safe.** Make a branch or a copy per application without breaking the original.
 - **AI assistants can edit it reliably.** Plain text plus clear rules (see below) is much easier for Claude or any other assistant to edit than a `.docx`.
 
-**How to start:** open [Overleaf](https://www.overleaf.com) (free, runs in the browser, nothing to install) and pick a popular single-column resume template. Mine started as a variant of the widely used Jake's Resume / sb2nov template. Using a common template is fine here; it's what recruiters are used to reading.
+**How to start:** open [Overleaf](https://www.overleaf.com) (free, runs in the browser, nothing to install) and pick a popular single-column resume template, or paste in the one from the [starter kit](../starter/README.md#the-resume), which already follows the rules in this guide. Mine started as a variant of the widely used Jake's Resume / sb2nov template. Using a common template is fine here; it's what recruiters are used to reading.
 
 **My setup** (optional, once you're comfortable):
 

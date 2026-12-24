@@ -106,6 +106,7 @@ Checklist:
 - [ ] **Mentality:** [the whole guide](../mentality/README.md). It's the mindset everything else builds on.
 - [ ] **The Analytics Stack Guidebook:** [the PDF](https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf). How a modern data stack fits together, end to end.
 - [ ] **My guides:** skim the [main README](../README.md) so you know which guides exist. Don't read them all yet.
+- [ ] **Starter kit:** [three files to copy](../starter/README.md). Start the brag document now. The application tracker and the resume can wait until you apply.
 
 ## More from Mark
 
