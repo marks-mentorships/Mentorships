@@ -41,7 +41,7 @@ On school, I was completely mogged. And they're some of the smartest people I've
 So how did I get the same offer? **Not the school.**
 
 - **I studied exactly the tech stack they used.** Not "data engineering" in general: their tools, their warehouse, the problems a team like theirs actually has.
-- **I networked with people on the team before the interview.**
+- **I networked with people on the team before the interview** ([how to ask](../../tips/4-coffee-chat-the-team/README.md#how-to-ask)).
 - **I spent two days studying Snowflake non-stop.**
 
 That's the answer to "why would I hire you instead of an Ivy League kid?" **You won't out-school them. You can out-prepare them.** The name opens doors for them. You have to open your own, so prepare like it.

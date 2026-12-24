@@ -72,7 +72,7 @@ Track your numbers in a spreadsheet: where you applied, when, and how far you go
 All in all, the best way to meet someone is still through a friend. A **referral** skips the pile: a real person vouching for you means your profile gets read instead of skimmed.
 
 - **Ask people you already know** who work at companies you like. Most companies make it easy for employees to refer.
-- **Talk to people on the team before you apply** ([the Lazard story](../4-competitive-advantage/README.md#how-i-got-into-lazard)).
+- **Talk to people on the team before you apply** ([the Lazard story](../4-competitive-advantage/README.md#how-i-got-into-lazard), and [how to ask](../../tips/4-coffee-chat-the-team/README.md#how-to-ask)).
 - **Help people before you need them** ([Do it for the sake of doing it](../8-do-it-for-the-sake-of-doing-it/README.md)). The introductions come from the relationships you built when you weren't asking for anything.
 - **Make it easy for them:** send a short note on why you're a fit, your resume, and the link to the role.
 

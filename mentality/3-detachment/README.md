@@ -10,7 +10,7 @@ This is the hardest one, and the most important.
 
 ## What detachment looks like
 
-Detachment doesn't mean not caring. It means **wanting it without needing it.** You care about the outcome, but your sense of worth doesn't depend on it.
+Detachment doesn't mean not caring. It means **wanting it without needing it.** You care about the outcome, but your sense of worth doesn't depend on it. Need it too much, and you over-prepare. The video in [Prepare, but don't over-prepare](../../tips/5-dont-over-prepare/README.md) shows what that looks like.
 
 ## How to build detachment
 
