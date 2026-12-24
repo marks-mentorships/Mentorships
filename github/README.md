@@ -226,6 +226,8 @@ These are what separate a student project from one that gets you hired:
 - **Infrastructure as code:** Terraform or Docker Compose, so anyone can stand it up.
 - **Pull requests on your own repos:** work on a branch, open a PR, merge it. It shows you know the workflow teams actually use.
 
+**Practise this:** the [Git and GitHub course](https://marklearndata.com/courses/git-github/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/git-github/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/git-github-cheatsheet.pdf)). You open and merge pull requests and set up GitHub Actions on a practice repo of your own.
+
 **Checklist:**
 
 - [ ] At least one project has tests and CI, with a badge.

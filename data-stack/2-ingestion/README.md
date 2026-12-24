@@ -55,4 +55,6 @@ Ingestion is the **E** and the **L** in ELT: extract data from the source, load 
 - Cleaning data inside the ingestion script.
 - An API key committed to the repo.
 
+**Practise this:** the [Ingestion course](https://marklearndata.com/courses/ingestion/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/ingestion/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/ingestion-cheatsheet.pdf)): retries, incremental loads, late and deleted rows. For Kafka, the [Streaming course](https://marklearndata.com/courses/streaming/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/streaming/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/streaming-cheatsheet.pdf)).
+
 — Mark Pham

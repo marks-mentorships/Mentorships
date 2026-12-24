@@ -59,4 +59,6 @@ Airflow is the safe bet for job posts. Dagster and Prefect are nicer to learn on
 - No retries, no alerts: you find out it broke when someone opens the dashboard.
 - Kubernetes and Airflow to run one Python script once a day.
 
+**Practise this:** the [Airflow course](https://marklearndata.com/courses/airflow/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) (for mentees; the [comic](https://marklearndata.com/comics/airflow/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) and [cheat sheet](https://marklearndata.com/pdfs/airflow-cheatsheet.pdf) are open to everyone).
+
 — Mark Pham

@@ -76,4 +76,6 @@ The best source is one only you have access to: your university club's membershi
 
 **In my projects:** for [fivetran_snowflake_dbt_demo](https://github.com/MarkPhamm/fivetran_snowflake_dbt_demo) I rebuilt my ingestion as a real app database: Neon Postgres, replicated into Snowflake by Fivetran CDC, then dbt. Changing five rows in Postgres and following them to the reporting tables is how I found out why revenue came out wrong. The full story is in [my three-part Substack series](https://markphammm.substack.com/p/i-rebuilt-my-ingestion-pipeline-with).
 
+**Practise this:** Stage 7 of the [Python course](https://marklearndata.com/courses/python/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/python/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/python-cheatsheet.pdf)) is all about APIs: requests, tokens, pages and retries.
+
 — Mark Pham

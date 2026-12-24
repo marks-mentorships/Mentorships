@@ -55,4 +55,6 @@ Every model has one job. If a model is 400 lines long, it's three models.
 - A "dbt project" that's a folder of views with no layers.
 - Business logic in the BI tool instead of in a model.
 
+**Practise this:** the [Data modeling course](https://marklearndata.com/courses/data-modeling/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/data-modeling/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/data-modeling-cheatsheet.pdf)), then the [dbt course](https://marklearndata.com/courses/dbt/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) (for mentees; the [comic](https://marklearndata.com/comics/dbt/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) and [cheat sheet](https://marklearndata.com/pdfs/dbt-cheatsheet.pdf) are open to everyone).
+
 — Mark Pham

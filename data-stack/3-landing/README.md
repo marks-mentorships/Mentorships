@@ -48,4 +48,6 @@ Many teams use both: files in object storage, then `COPY INTO` a raw schema in t
 - One giant file instead of date partitions.
 - Raw data committed to the Git repo.
 
+**Practise this:** read [The raw layer](https://marklearndata.com/courses/capstone/lessons/stage1/raw_layer.html?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), then build one in Stage 1 of the [Capstone course](https://marklearndata.com/courses/capstone/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/capstone/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/capstone-cheatsheet.pdf)).
+
 — Mark Pham

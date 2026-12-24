@@ -45,4 +45,6 @@ That said, you have to pick something for your project. Here's how I'd choose.
 - **Business logic in the BI tool:** calculated fields that should be a dbt model or a SQL query. If the dashboard breaks, the logic is gone with it.
 - **Choosing by what looks prettiest** instead of what the job posts ask for.
 
+**Practise this:** the [Dashboards and metrics course](https://marklearndata.com/courses/dashboards/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/dashboards/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/dashboards-cheatsheet.pdf)). Its last stage teaches you to judge a BI tool.
+
 — Mark Pham
