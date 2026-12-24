@@ -2,7 +2,7 @@
 
 Before you build a project, you need to know what you're building on. Every data platform, from a laptop project to a company with 500 engineers, has the same layers. This guide covers each one: what it does, the options, what each role should know about it, and how my own projects use it. It's the shared foundation for every role in the [projects guide](../projects/README.md).
 
-Start with the overview, then read the layers in order. They follow the data from where it's born to where people use it.
+Start with the overview, then read the layers in order. They follow the data from where it's born to where people use it. Each page ends with **Practise this**: the [course](https://marklearndata.com/courses/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) for that layer, its comic and its cheat sheet.
 
 | | Page | What it covers |
 |---|---|---|

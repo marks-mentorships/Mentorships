@@ -67,7 +67,7 @@ Watch the bill. Set a budget alert or auto-suspend before you load anything into
 - "Lakehouse" in the README, but really a folder of CSVs.
 - Not being able to say why you chose this warehouse.
 
-**Practise this:** the [SQL course](https://marklearndata.com/courses/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/sql-cheatsheet.pdf)), on DuckDB, then the [Snowflake course](https://marklearndata.com/courses/snowflake/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/snowflake/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/snowflake-cheatsheet.pdf)), on your own trial account.
+**Practise this:** the [SQL course](https://marklearndata.com/courses/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/sql-cheatsheet.pdf)), on DuckDB, then the [Snowflake course](https://marklearndata.com/courses/snowflake/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/snowflake/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/snowflake-cheatsheet.pdf); the exercises are for mentees), on your own trial account.
 
 — Mark Pham
 
