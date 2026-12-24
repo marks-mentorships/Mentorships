@@ -44,4 +44,6 @@ What matters: a sharp question, clean SQL, a dashboard someone could use, and a 
 
 **Level up:** put the SQL in versioned `.sql` files, build the dashboard on a warehouse (DuckDB or BigQuery) instead of a spreadsheet, and write a one-page memo of findings as if for a manager.
 
+**Practise this:** the [SQL course](https://marklearndata.com/courses/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/sql-cheatsheet.pdf)), then the [Dashboards and metrics course](https://marklearndata.com/courses/dashboards/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/dashboards/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/dashboards-cheatsheet.pdf)).
+
 — Mark Pham

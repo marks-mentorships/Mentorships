@@ -20,6 +20,8 @@ They're grouped in the order I'd read them. New to data? Start at the top.
 - **[gaps and islands 2: the SCD2 table](https://aehandbook.substack.com/p/gaps-and-islands-part-2-the-scd2)** · Substack, English
 - **[gaps and islands 3: the row number way](https://aehandbook.substack.com/p/gaps-and-islands-part-3-the-row-number)** · Substack, English
 
+**Practise this:** the [SQL course](https://marklearndata.com/courses/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/sql/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/sql-cheatsheet.pdf)), from your first `SELECT` to joins, CTEs and window functions.
+
 ## 2. Build projects that get you hired
 
 - **[Data Project Guide & Advice 101](https://www.facebook.com/share/p/1HfUQWpDzo/)** · Facebook, Vietnamese

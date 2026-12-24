@@ -17,7 +17,7 @@ The [Mentality](mentality/README.md) guide goes deeper on this, plus the other i
 
 | Topic | What it covers |
 |---|---|
-| [Onboarding](onboarding/README.md) | **New mentee? Do this first.** Slack profile, notifications, GitHub account, introduce yourself, and what to send me |
+| [Onboarding](onboarding/README.md) | **New mentee? Do this first.** Slack profile, notifications, GitHub account, introduce yourself, what to send me, then your GitHub invite and course 1 |
 | [Mentality](mentality/README.md) | **Start here.** Apply the way you swipe on Tinder, don't be a minion, play it like poker, detach (the more desperate you are, the further you are from success), find your competitive advantage, push to failure, no burnout excuses, prove don't beg, do it for the sake of doing it, spot BS, and be a little extra proactive |
 | [LinkedIn profile](linkedin/README.md) | Find your angle and make a recruiter stop scrolling, with my own profile as a worked example |
 | [GitHub profile](github/README.md) | Build projects nobody else has, then present them so your GitHub proves what your resume claims |
@@ -25,6 +25,7 @@ The [Mentality](mentality/README.md) guide goes deeper on this, plus the other i
 | [Data stack](data-stack/README.md) | Every layer of a data platform, one page each: sources, ingestion, landing, warehouse (OLTP vs OLAP, lakehouse), transformation, serving and orchestration |
 | [Projects](projects/README.md) | What a data analyst, analytics engineer or data engineer project should show, with project ideas for each |
 | [Resume](resume/README.md) | One page, familiar layout, content nobody else has; why I use LaTeX, and how my junior-year resume stood out |
+| [Starter kit](starter/README.md) | Three files to copy: an application tracker, a brag document and a one-page LaTeX resume |
 | [Tips](tips/README.md) | Networking and interview tips: max out your LinkedIn connections, read the people, small talk, coffee chats with the team, and don't over-prepare |
 | [Readings](readings/README.md) | My posts, in reading order: SQL fundamentals, projects, dashboards, analytics engineering, resumes and dev setup |
 

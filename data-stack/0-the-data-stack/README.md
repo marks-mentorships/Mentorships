@@ -1,6 +1,6 @@
-# The data stack: an overview
+*Part of the [data stack guide](../README.md) · Next: [1. Sources](../1-sources/README.md)*
 
-← Back to the [data stack guide](../README.md)
+# The data stack: an overview
 
 Almost every modern data platform, from a laptop project to a company with 500 engineers, has the same layers. The tools change; the layers don't.
 
@@ -33,4 +33,8 @@ The tour of how these tools fit together, plus the software engineering basics (
 
 ![The same six layers, source to serving, drawn twice: on a laptop (CFPB API, dlt and PyArrow, Parquet landing folder, DuckDB, dbt, dashboards) and in the cloud (scraper, Airflow, S3, Snowflake, dbt). Different tools, same layers.](images/draw-same-layers.png)
 
+**Practise this:** start with [the analytics stack comic](https://marklearndata.com/comics/analytics-stack/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), 48 pages. Once you know each layer, build the whole stack on your own laptop in the [Capstone course](https://marklearndata.com/courses/capstone/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) ([comic](https://marklearndata.com/comics/capstone/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook), [cheat sheet](https://marklearndata.com/pdfs/capstone-cheatsheet.pdf); the exercises are for mentees).
+
 — Mark Pham
+
+*Part of the [data stack guide](../README.md) · Next: [1. Sources](../1-sources/README.md)*

@@ -319,14 +319,14 @@ Once you post, your recent activity appears on your profile. A profile with no a
 - Comment thoughtfully on posts from people in your target field, 2–3 times a week.
 - Post once every week or two: something you built, learned, or got wrong. Short and specific beats long and generic.
 - **Have a take.** Reposting "10 SQL tips" makes you one of a thousand people who reposted it. Saying what you actually think, and why, makes you someone people remember.
-- Connect with people you've actually interacted with, and always add a note.
+- **Use all your weekly connection requests,** on people in the role you want. Add a short note when you can. More in [Max out your LinkedIn connections](../tips/1-max-out-linkedin/README.md).
 
 **Checklist:**
 
 - [ ] I comment on posts in my target field 2–3 times a week.
 - [ ] I've posted something I built, learned or got wrong in the last two weeks.
 - [ ] My posts say what I think, not reposted tips.
-- [ ] Every connection request has a note.
+- [ ] I used this week's connection requests on people in the role I want.
 
 ---
 

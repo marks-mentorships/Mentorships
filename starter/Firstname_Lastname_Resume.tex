@@ -1,0 +1,172 @@
+% One-page resume to copy. The guide behind it:
+% https://github.com/marks-mentorships/Mentorships/blob/main/resume/README.md
+%
+% EVERY FACT BELOW IS INVENTED. Keep the layout, replace all the content.
+% Don't reuse a bullet: everyone who opens this file sees the same ones.
+%
+% The rules:
+%   1. Exactly 1 page. Too long? Trim or tighten bullets. Never shrink the font or the margins.
+%   2. Every bullet is action + tool + scope + result, and fills about 2 lines.
+%   3. Never invent claims. Every bullet comes from your brag document.
+%   4. After any change: compile, check it is still 1 page, and look at it.
+%
+% To print % $ & _ # type \% \$ \& \_ \#. A bare % hides the rest of the line, a bare _ glues
+% the next words together, and a bare # disappears (C# prints as C).
+% Write "under", "over" and "about" as words: < > ~ don't print as typed, and you get no error.
+% No accents, not even in your name: some Vietnamese letters vanish from the PDF.
+%
+% Based on Jake's Resume by Jake Gutierrez (https://github.com/jakegut/resume),
+% based on https://github.com/sb2nov/resume. License: MIT, full text at the end of this file.
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Makes the text of the PDF readable for the software that scans resumes (ATS)
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% {company}{one line of context}{dates}{title -- team}{city}
+\newcommand{\resumeSubheading}[5]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} \textit{\small#2} & \textbf{\small#3} \\
+      \textit{\small#4} & \textit{\small#5} \\
+    \end{tabular*}\vspace{-7pt}
+}
+% {project}{tools}{link}
+\newcommand{\resumeProject}[3]{
+  \item\small{\textbf{#1} $|$ \emph{#2} $|$ \href{#3}{\underline{GitHub}}}\vspace{-7pt}
+}
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeListEnd}{\end{itemize}}
+\newcommand{\bulletsStart}{\begin{itemize}}
+\newcommand{\bulletsEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%---------- HEADER: every item is a link. No photo, no full address. ----------
+\begin{center}
+  \textbf{\Huge Firstname Lastname} \\ \vspace{1pt}
+  \small \href{mailto:you@example.com}{\underline{Email}} $|$
+  \href{https://example.com/your-linkedin}{\underline{LinkedIn}} $|$
+  \href{https://example.com/your-portfolio}{\underline{Portfolio}} $|$
+  \href{https://example.com/your-github}{\underline{GitHub}} $|$
+  \href{tel:+15555550100}{\underline{+1 555 555 0100}} \\ \vspace{2pt}
+  % Delete the next line when every fact on the page is yours.
+  \textcolor{red}{Sample: every fact on this page is invented. Replace them all, then delete this line.}
+\end{center}
+
+%---------- EDUCATION: first while you study, last once you have real experience ----------
+\section{Education}
+  \resumeListStart
+    \resumeSubheading
+      {Sample University}{$\cdot$ full scholarship, 12 of 3,100 applicants}{Aug 2024 -- May 2028}
+      {B.S. in Management Information Systems, Minor in Statistics $\cdot$ GPA 3.7}{Boston, MA}
+      \bulletsStart
+        \resumeItem{\textbf{Coursework:} Database Systems, Regression Analysis, Operations Research, Data Structures in Python}
+      \bulletsEnd
+  \resumeListEnd
+
+%---------- EXPERIENCE: company and context, then title, then bullets, best one first ----------
+\section{Experience}
+  \resumeListStart
+    \resumeSubheading
+      {Sample Ferry Co.}{$\cdot$ commuter ferries $\cdot$ 9 routes, 40K passengers a week}{Jun 2026 -- Aug 2026}
+      {Data Analyst Intern -- Operations}{Boston, MA}
+      \bulletsStart
+        \resumeItem{Rebuilt the daily ticket report as \textbf{6 dbt models} on \textbf{BigQuery}, replacing \textbf{11 hand-kept spreadsheets} and cutting the morning run from \textbf{3 hours to 12 minutes}}
+        \resumeItem{Traced an \textbf{18\% overcount in refunds} to a join on route instead of ticket ID, fixed it and added a \textbf{uniqueness test}, so finance and operations now report the same number}
+        \resumeItem{Built a \textbf{Power BI} page of delays by route and tide that the operations manager opens every Monday; moving \textbf{2 sailings by 15 minutes} is projected to save passengers \textbf{120 hours} of waiting a month}
+      \bulletsEnd
+    \resumeSubheading
+      {Sample University Library}{$\cdot$ 3 branches, 600K books}{Sep 2025 -- Present}
+      {Student Assistant, part-time -- Circulation}{Boston, MA}
+      \bulletsStart
+        \resumeItem{Wrote a \textbf{SQL} check that compares each book's shelf number with its neighbors, and found \textbf{2,300 misplaced books} in one term that the yearly stock count had missed}
+        \resumeItem{Replaced \textbf{2 hours a week} of copy-paste with \textbf{1 scheduled query} for the overdue list, so \textbf{4 assistants} no longer type reminders by hand}
+      \bulletsEnd
+  \resumeListEnd
+
+%---------- PROJECTS: nothing another candidate could also have ----------
+\section{Projects}
+  \resumeListStart
+    \resumeProject{Night Bus Punctuality Log}{Python, DuckDB, dbt, Streamlit}{https://example.com/your-repo-1}
+      \bulletsStart
+        \resumeItem{Logged \textbf{1.2M GPS positions} from \textbf{14 night-bus routes} over 90 days with a \textbf{Python} job that runs every 2 minutes, because the city publishes live positions but keeps no history}
+        \resumeItem{Modeled them as a star schema with \textbf{one row per stop visit} and \textbf{31 dbt tests}, and showed that on the worst route \textbf{1 bus in 4 leaves early}, which riders had been reporting as ``it never came''}
+      \bulletsEnd
+    \resumeProject{Debate Club Attendance Model}{Postgres, dbt, GitHub Actions}{https://example.com/your-repo-2}
+      \bulletsStart
+        \resumeItem{Turned \textbf{3 years of paper sign-in sheets} (5,400 rows) into a tested \textbf{dbt} project that the committee opens every week to choose the room, after \textbf{9 evenings} in rooms that were too small}
+        \resumeItem{Set up \textbf{SQLFluff and dbt build} on every pull request, which stopped \textbf{7 broken changes} by two other members before they reached the committee's chart}
+      \bulletsEnd
+  \resumeListEnd
+
+%---------- SKILLS: only what you can defend in an interview ----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{SQL and warehouses}: BigQuery, DuckDB, Postgres \\
+      \textbf{Transformation}: dbt Core, Python (pandas) \\
+      \textbf{BI}: Power BI, Streamlit \\
+      \textbf{Engineering}: Git, GitHub Actions, SQLFluff, Linux terminal
+    }}
+  \end{itemize}
+
+%---------- LEADERSHIP AND COMMUNITY: optional, with numbers ----------
+\section{Leadership and Community}
+  \resumeListStart
+    \resumeSubheading
+      {Saturday SQL}{$\cdot$ free study group on campus}{Jan 2026 -- Present}
+      {Founder}{Boston, MA}
+      \bulletsStart
+        \resumeItem{Grew the group from \textbf{4 to 26 students} over \textbf{14 sessions}, and wrote \textbf{60 practice questions} on our own campus bus data so that nobody could look the answers up}
+      \bulletsEnd
+  \resumeListEnd
+
+\end{document}
+
+MIT License
+
+Copyright (c) 2020 Jake Gutierrez (https://github.com/jakegut/resume)
+Copyright (c) 2026 Sourabh Bajaj (https://github.com/sb2nov/resume)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

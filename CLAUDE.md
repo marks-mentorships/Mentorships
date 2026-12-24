@@ -9,7 +9,7 @@ Mentorship guidelines that Mark Pham (Senior / L6 Analytics Engineer at Infinite
 ```
 README.md              index of guides + "the one rule"
 CLAUDE.md              this file
-onboarding/README.md   first-day checklist for new mentees (Slack, GitHub, what to DM Mark)
+onboarding/README.md   first-day checklist for new mentees (Slack, GitHub, what to DM Mark, course 1)
 mentality/README.md    the mindset behind every guide (index of 4 parts)
 mentality/0-apply-like-tinder/  1-dont-be-a-minion/  2-play-it-like-poker/  3-detachment/  4-competitive-advantage/
           5-push-to-failure/  6-no-such-thing-as-burnout/  7-prove-dont-beg/  8-do-it-for-the-sake-of-doing-it/  9-spot-the-bs/  10-be-proactive/
@@ -26,6 +26,7 @@ projects/README.md     projects guide (index of 3 roles)
 projects/data-analyst/  analytics-engineer/  data-engineer/
 resume/README.md       resume guide (LaTeX, junior-year case study)
 resume/images/
+starter/README.md      files mentees copy: applications.csv, brag-doc.md, one-page LaTeX resume (all content invented, and says so)
 tips/README.md         networking and interview tips (index of 5 parts)
 tips/1-max-out-linkedin/  2-read-the-people/  3-small-talk-wins/  4-coffee-chat-the-team/  5-dont-over-prepare/
 readings/README.md     links to Mark's Facebook and Substack posts, grouped by topic

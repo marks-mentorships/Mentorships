@@ -23,7 +23,7 @@ Be honest: you don't remember who you swiped on yesterday. Unless she was stunni
 
 Apply the same way:
 
-- **Most applications are swipes. Fire and forget.** Don't spend an hour on each one, don't keep thinking about it afterwards, and don't refresh your inbox waiting for an answer. Send it, log it in your spreadsheet, move on to the next.
+- **Most applications are swipes. Fire and forget.** Don't spend an hour on each one, don't keep thinking about it afterwards, and don't refresh your inbox waiting for an answer. Send it, log it in your spreadsheet ([copy this one](../../starter/README.md)), move on to the next.
 - **The few roles you really want get a Super Like.** Those are worth real effort:
   - **Tailor your resume** to that job description: reorder your bullets, mirror their keywords, lead with what they care about ([resume guide](../../resume/README.md#tailor-for-the-roles-you-really-want)).
   - **Ask for a referral** from someone you know there.
@@ -63,7 +63,7 @@ If you've swiped a lot and nothing's coming back, the market isn't the only prob
 | Replies → interviews | You get a look but not a date | Fit and targeting. Are you applying at the right level? Does your resume match the job's keywords? |
 | Interviews → offers | The dates go badly | Interview prep, confidence ([Prove, don't beg](../7-prove-dont-beg/README.md)) and how specifically you've prepared for that team ([the Lazard story](../4-competitive-advantage/README.md#how-i-got-into-lazard)) |
 
-Track your numbers in a spreadsheet: where you applied, when, and how far you got. After 30–50 applications you'll know which stage is broken, and you can fix that instead of guessing.
+Track your numbers in a spreadsheet: where you applied, when, and how far you got. The one in the [starter kit](../../starter/README.md) works out these three rates for you. After 30–50 applications you'll know which stage is broken, and you can fix that instead of guessing.
 
 ![The funnel from applications to replies to interviews to offers, with what to fix at each stage and a note to track 30-50 applications](images/draw-fix-the-funnel.png)
 
@@ -72,7 +72,7 @@ Track your numbers in a spreadsheet: where you applied, when, and how far you go
 All in all, the best way to meet someone is still through a friend. A **referral** skips the pile: a real person vouching for you means your profile gets read instead of skimmed.
 
 - **Ask people you already know** who work at companies you like. Most companies make it easy for employees to refer.
-- **Talk to people on the team before you apply** ([the Lazard story](../4-competitive-advantage/README.md#how-i-got-into-lazard)).
+- **Talk to people on the team before you apply** ([the Lazard story](../4-competitive-advantage/README.md#how-i-got-into-lazard), and [how to ask](../../tips/1-max-out-linkedin/README.md#turn-connections-into-conversations)).
 - **Help people before you need them** ([Do it for the sake of doing it](../8-do-it-for-the-sake-of-doing-it/README.md)). The introductions come from the relationships you built when you weren't asking for anything.
 - **Make it easy for them:** send a short note on why you're a fit, your resume, and the link to the role.
 
