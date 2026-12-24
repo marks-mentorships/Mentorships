@@ -83,7 +83,7 @@ Once I have your GitHub username, I send you one invite, to the [marks-mentorshi
 - **Accept it within 7 days, or it expires.** Use the link in GitHub's email, or open [the invite page](https://github.com/orgs/marks-mentorships/invitation) signed in as the username you sent me. No invite, or too late? DM me and I'll send it again.
 - **Start course 1 today.** It's the [Terminal course](https://marklearndata.com/courses/terminal/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook). It's public, so don't wait for the invite.
 
-Never used a terminal, or on Windows? Follow [Before you start](https://github.com/marks-mentorships/learn_terminal#before-you-start) in the course README. It takes you all the way, from opening a terminal to starting the course. Already have `git` and `uv`? This is the whole install:
+On Windows, or don't have `git` and `uv` yet? Follow [Before you start](https://github.com/marks-mentorships/learn_terminal#before-you-start) in the course README. It takes you all the way, from opening a terminal to starting the course. On a Mac with both installed, this is the whole install:
 
 ```bash
 cd ~
@@ -95,7 +95,7 @@ uv pip install -e .
 terminal-learn
 ```
 
-The course shows you which keys to press and remembers where you stopped. Finished it? The [courses page](https://marklearndata.com/courses/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) lists the rest in the order to take them.
+The course shows you which keys to press and remembers where you stopped. To open it again tomorrow, see [Coming back later](https://github.com/marks-mentorships/learn_terminal#coming-back-later). Finished it? The [courses page](https://marklearndata.com/courses/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook) lists the rest in the order to take them.
 
 Checklist:
 - [ ] GitHub invite accepted
