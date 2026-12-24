@@ -41,8 +41,6 @@ b = {"github": "b", "slack": "U2"}
 c = {"github": "ghost", "slack": "U3"}
 since, until = datetime(2026, 10, 29), datetime(2026, 11, 5)
 week = ["2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03"]  # 5 active days in that window
-
-
 today = date(2026, 11, 5)  # a Thursday
 
 
@@ -206,12 +204,12 @@ def test_welcome():
     calls, out = run_main("welcome", on_roster["slack"])
     assert calls == [] and out.startswith("Welcome. I'm Spotter") and "nothing sent" in out
     # with one it DMs that mentee right away
-    calls, out = run_main("welcome", on_roster["slack"], token="xoxb-test")
+    calls, out = run_main("welcome", on_roster["slack"], token="fake")
     assert calls == [("chat.postMessage", {"channel": on_roster["slack"], "text": welcome_message(on_roster)})]
     # a Slack ID that isn't on the roster is refused, and so is a missing one
     for argv in (["welcome", "U123"], ["welcome", ""], ["welcome"]):
         try:
-            run_main(*argv, token="xoxb-test")
+            run_main(*argv, token="fake")
         except SystemExit as e:
             assert "mentees.json" in str(e)
         else:
