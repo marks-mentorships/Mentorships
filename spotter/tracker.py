@@ -57,7 +57,7 @@ def commits(c):
 
 
 def other_work(c):
-    """Pull requests opened, reviews given and issues opened: work on the profile that isn't a commit yet."""
+    """Pull requests opened, reviews given and issues opened: work on the profile that isn't a commit."""
     return c["totalPullRequestContributions"], c["totalPullRequestReviewContributions"], c["totalIssueContributions"]
 
 
