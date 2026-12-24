@@ -18,6 +18,9 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+      totalIssueContributions
       restrictedContributionsCount
       commitContributionsByRepository(maxRepositories: 3) {
         repository { nameWithOwner }
@@ -48,6 +51,11 @@ def fetch(login, since, until, token):
 def commits(c):
     # restricted = private-repo contributions, only visible if the mentee enabled it on their profile
     return c["totalCommitContributions"] + c["restrictedContributionsCount"]
+
+
+def other_work(c):
+    """Pull requests opened, reviews given and issues opened: work on the profile that isn't a commit yet."""
+    return c["totalPullRequestContributions"], c["totalPullRequestReviewContributions"], c["totalIssueContributions"]
 
 
 # One per day, rotating, so the reminder doesn't turn into wallpaper.
@@ -86,11 +94,8 @@ def mention(m):
 def weekly_message(results, since, until):
     lines = [f"*Weekly GitHub summary* ({since:%b %d} to {until:%b %d})"]
     found = [(m, c) for m, c in results if c]
-    for m, c in sorted(found, key=lambda mc: -commits(mc[1])):
+    for m, c in sorted(found, key=lambda mc: (-commits(mc[1]), -sum(other_work(mc[1])))):
         n = commits(c)
-        if not n:
-            lines.append(f"• {mention(m)}: :x: 0 commits this week")
-            continue
         days = {
             d["date"]
             for w in c["contributionCalendar"]["weeks"]
@@ -98,12 +103,20 @@ def weekly_message(results, since, until):
             if d["contributionCount"] and d["date"] >= f"{since:%Y-%m-%d}"
         }
         active = min(len(days), 7)
-        icon = ":white_check_mark:" if active >= 5 else ":large_yellow_circle:" if active else ":x:"
+        if not (n or any(other_work(c)) or active):
+            lines.append(f"• {mention(m)}: :x: 0 commits, PRs or reviews this week")
+            continue
+        # A week of pull requests and reviews is a working week, even before a commit lands on the default branch.
+        icon = ":white_check_mark:" if active >= 5 else ":large_yellow_circle:"
+        counts = [f"{n} commit{'' if n == 1 else 's'}"] + [
+            f"{k} {word}{'' if k == 1 else 's'}" for k, word in zip(other_work(c), ("PR", "review", "issue")) if k
+        ]
         repos = ", ".join(
             f"{r['repository']['nameWithOwner']} ({r['contributions']['totalCount']})"
             for r in c["commitContributionsByRepository"]
         )
-        lines.append(f"• {mention(m)}: {icon} {n} commit{'' if n == 1 else 's'}, active {active}/7 days. Top repos: {repos or 'private'}")
+        top = f" Top repos: {repos or 'private'}" if n else ""
+        lines.append(f"• {mention(m)}: {icon} {', '.join(counts)}, active {active}/7 days.{top}")
     unknown = [m["github"] for m, c in results if c is None]
     if unknown:
         lines.append(f":warning: GitHub user not found: {', '.join(unknown)}")

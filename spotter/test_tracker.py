@@ -7,9 +7,12 @@ import os
 from tracker import mention, payment_targets, roster_message, to_nudge, weekly_message
 
 
-def contrib(n, repos=(), days=()):
+def contrib(n, repos=(), days=(), prs=0, reviews=0, issues=0):
     return {
         "totalCommitContributions": n,
+        "totalPullRequestContributions": prs,
+        "totalPullRequestReviewContributions": reviews,
+        "totalIssueContributions": issues,
         "restrictedContributionsCount": 0,
         "commitContributionsByRepository": [
             {"repository": {"nameWithOwner": r}, "contributions": {"totalCount": k}} for r, k in repos
@@ -22,6 +25,7 @@ a = {"github": "a", "slack": "U1"}
 b = {"github": "b", "slack": "U2"}
 c = {"github": "ghost", "slack": "U3"}
 since, until = datetime(2026, 10, 29), datetime(2026, 11, 5)
+week = ["2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03"]  # 5 active days in that window
 
 
 def test_daily():
@@ -53,8 +57,20 @@ def test_weekly():
     assert "1 commits" not in msg
 
     # 5+ active days get a green check
-    week = ["2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03"]
     assert "<@U1>: :white_check_mark: 6 commits, active 5/7" in weekly_message([(a, contrib(6, [("a/x", 6)], week))], since, until)
+
+
+def test_weekly_counts_prs_and_reviews():
+    # a week of pull requests and reviews with no commit on a default branch yet is not an empty week
+    busy = contrib(0, days=week, prs=4, reviews=10, issues=1)
+    msg = weekly_message([(b, contrib(0)), (a, busy)], since, until)
+    assert "<@U1>: :white_check_mark: 0 commits, 4 PRs, 10 reviews, 1 issue, active 5/7 days." in msg
+    assert "Top repos" not in msg, "no repo list without commits"
+    assert msg.count(":x:") == 1 and "<@U2>: :x: 0 commits, PRs or reviews this week" in msg, "only the empty week gets the X"
+    assert msg.index("<@U1>") < msg.index("<@U2>"), "work without commits still sorts above an empty week"
+    # commits and pull requests together
+    msg = weekly_message([(a, contrib(8, [("a/x", 8)], week[:2], prs=1))], since, until)
+    assert "<@U1>: :large_yellow_circle: 8 commits, 1 PR, active 2/7 days. Top repos: a/x (8)" in msg
 
 
 def test_mention():
