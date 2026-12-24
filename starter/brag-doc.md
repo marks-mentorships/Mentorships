@@ -27,4 +27,4 @@ For the bigger things. Write it long. You cut it down when you write the resume.
 | **Responsibilities** | Modelled tickets and refunds in 6 dbt models, with one row per ticket.<br>Traced the refund difference to one wrong join, and wrote the test that catches it next time.<br>Showed 2 people in operations how to read and rerun the report. |
 | **Technologies** | BigQuery, dbt, SQL, Power BI, Git |
 
-**On the resume, all of that became one bullet:** Rebuilt the daily ticket report as **6 dbt models** on **BigQuery**, replacing **11 hand-kept spreadsheets** and cutting the morning run from **3 hours to 12 minutes**.
+**On the resume, this table became the first bullet:** Rebuilt the daily ticket report as **6 dbt models** on **BigQuery**, replacing **11 hand-kept spreadsheets** and cutting the morning run from **3 hours to 12 minutes**.
