@@ -44,7 +44,7 @@ Every model has one job. If a model is 400 lines long, it's three models.
 
 ## In my projects
 
-- **[skytrax_reviews_transformation](https://github.com/MarkPhamm/skytrax_reviews_transformation):** a Kimball star schema with 5 dimensions and 1 fact table, deterministic surrogate keys, an incremental fact, slim CI on pull requests, and dbt docs generated on every deploy ([lineage graph](https://github.com/MarkPhamm/skytrax_reviews_transformation/blob/main/assets/dbt/dbt_docs_lineage.png)).
+- **[skytrax_reviews_transformation](https://github.com/MarkPhamm/skytrax_reviews_transformation):** a Kimball star schema with 5 dimensions and 1 fact table, deterministic surrogate keys, an incremental fact, slim CI on pull requests, and dbt docs ([lineage graph](https://github.com/MarkPhamm/skytrax_reviews_transformation/blob/main/assets/dbt/dbt_docs_lineage.png)).
 - **[fivetran_snowflake_dbt_demo](https://github.com/MarkPhamm/fivetran_snowflake_dbt_demo):** I changed five rows in Postgres and followed them to the reporting tables, and found out why revenue came out wrong: soft deletes and hash-based row identity. The story is in [part 3 of the series](https://markphammm.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-85c).
 
 ## Common mistakes
