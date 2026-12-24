@@ -1,10 +1,10 @@
 """Run with `python3 spotter/test_tracker.py` (prints ok) or `python -m pytest spotter/`."""
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 import json
 import os
 
-from tracker import mention, payment_targets, roster_message, to_nudge, weekly_message
+from tracker import mention, nudge_message, payment_targets, roster_message, to_nudge, weekly_message
 
 
 def contrib(n, repos=(), days=(), prs=0, reviews=0, issues=0):
@@ -28,8 +28,54 @@ since, until = datetime(2026, 10, 29), datetime(2026, 11, 5)
 week = ["2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03"]  # 5 active days in that window
 
 
-def test_daily():
-    assert to_nudge([(a, contrib(3)), (b, contrib(0)), (c, None)]) == [b]
+today = date(2026, 11, 5)  # a Thursday
+
+
+def ago(n, on=today):
+    return f"{on - timedelta(days=n)}"
+
+
+def nudged(*active, mentee=b, on=today, **work):
+    """The silent days a nudge would state for a mentee active `active` days ago, or "no" when none is due."""
+    due = to_nudge([(mentee, contrib(0, days=[ago(n, on) for n in active], **work))], on)
+    return due[0][1] if due else "no"
+
+
+def test_nudge_states_the_silent_days_and_backs_off():
+    assert nudged(3) == 3, "silent 3 days: a DM that says 3"
+    assert nudged(4) == "no", "silent 4 days: nothing"
+    assert nudged(21) == 21, "silent 21 days: a DM that says 21"
+    assert nudged(40, 3) == 3, "counted from the latest active day"
+    assert [n for n in range(45) if nudged(n) != "no"] == [3, 5, 7, 14, 21, 28, 35, 42], "8 DMs in 44 days, not 44"
+    # nothing in the whole calendar: no day to count from, so one nudge a week, on Mondays
+    assert nudged(on=date(2026, 11, 2)) is None
+    assert [nudged(on=date(2026, 11, 2) + timedelta(days=n)) for n in range(1, 7)] == ["no"] * 6
+    assert to_nudge([(c, None)], today) == [], "unknown GitHub user"
+
+
+def test_pull_requests_and_reviews_stop_the_nudge():
+    # 0 commits, 10 reviews, 4 PRs in the last 3 days: the calendar counts them, so no nudge
+    assert nudged(0, 1, 2, prs=4, reviews=10) == "no"
+    assert nudged(1, prs=1) == "no"
+
+
+def test_new_mentee_gets_three_days():
+    def new(days_in):
+        return {"github": "new", "slack": "U9", "joined": ago(days_in)}
+
+    assert nudged(mentee=new(0)) == "no", "joined today with an empty GitHub"
+    assert nudged(30, mentee=new(2)) == "no", "last commit a month ago, joined 2 days ago"
+    assert nudged(30, mentee=new(3)) == 3, "first nudge on day 3 after joining"
+    assert nudged(mentee=new(4)) == "no"
+    assert nudged(mentee=new(5)) == 5
+    assert nudged(1, mentee=new(5)) == "no", "active since joining"
+
+
+def test_nudge_names_the_account_and_the_days():
+    text = nudge_message({"github": "Khoadoanduy"}, 5)
+    assert text.startswith("5 days with nothing on <https://github.com/Khoadoanduy|github.com/Khoadoanduy>.")
+    assert "Include private contributions on my profile" in text
+    assert nudge_message({"github": "x"}, None).startswith("A year with nothing on ")
 
 
 def test_weekly():

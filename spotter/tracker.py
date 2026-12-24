@@ -11,7 +11,7 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -72,14 +72,47 @@ DAILY_REMINDERS = [
     "Saturday is just another day. Commit something.",
 ]
 NUDGE = (
-    "3 days, 0 commits. That's how people end up graduating with no internship and a dead GitHub. "
-    "Push something tonight, even one line. Consistency beats talent you don't show."
+    "{silent} with nothing on <https://github.com/{github}|github.com/{github}>. "
+    "That's how people end up graduating with no internship and a dead GitHub. "
+    "Push something tonight, even one line. Consistency beats talent you don't show.\n\n"
+    "Not true? I only see commits on a default branch, pull requests, reviews and issues. "
+    "For private repos, tick *Include private contributions on my profile* in GitHub Settings → Public profile. "
+    "Wrong account? Tell Mark."
 )
+WINDOW = 364  # days of contribution calendar the daily check reads; GitHub allows one year at most
 
 
-def to_nudge(results):
-    """Mentees with zero commits in the window. Unknown GitHub users (None) are skipped."""
-    return [m for m, c in results if c and not commits(c)]
+def silent_days(m, c, today):
+    """Days since the mentee's last contribution of any kind: commit, pull request, review or issue.
+
+    Counted from the day they joined when that is later, so a new mentee gets 3 days before the first nudge.
+    None when the whole window is empty and there is no join date.
+    """
+    dates = [d["date"] for w in c["contributionCalendar"]["weeks"] for d in w["contributionDays"] if d["contributionCount"]]
+    if m.get("joined"):
+        dates.append(m["joined"])
+    return (today - date.fromisoformat(max(dates))).days if dates else None
+
+
+def to_nudge(results, today):
+    """(mentee, silent days) for everyone due a nudge today: days 3, 5 and 7 of silence, then once a week.
+
+    The count is read off the calendar on every run, so nothing is stored. Unknown GitHub users (None) are skipped.
+    """
+    due = []
+    for m, c in results:
+        if not c:
+            continue
+        days = silent_days(m, c, today)
+        # an empty window has no last day to count from, so those nudges go out on Mondays
+        weekly = today.weekday() == 0 if days is None else days >= 7 and days % 7 == 0
+        if weekly or days in (3, 5):
+            due.append((m, days))
+    return due
+
+
+def nudge_message(m, days):
+    return NUDGE.format(silent="A year" if days is None else f"{days} days", github=m["github"])
 
 
 def mention(m):
@@ -230,7 +263,7 @@ def main():
         # Slack is only needed to DM someone; a missing ID still gets them into the weekly summary.
         mentees = [m for m in json.load(f) if m.get("github")]
     until = datetime.now(timezone.utc)
-    since = until - timedelta(days=7 if mode == "weekly" else 3)
+    since = until - timedelta(days=7 if mode == "weekly" else WINDOW)
     token = os.environ["GITHUB_TOKEN"]
     results = [(m, fetch(m["github"], since, until, token)) for m in mentees]
 
@@ -241,13 +274,13 @@ def main():
         return
 
     post(os.environ["SLACK_CHANNEL"], DAILY_REMINDERS[until.toordinal() % len(DAILY_REMINDERS)])
-    for m in to_nudge(results):
+    for m, days in to_nudge(results, until.date()):
         if not m.get("slack"):
             print(f"no Slack ID for {m['github']}, skipping nudge")
             continue
-        print(f"nudging {m['github']} via {m['slack']}")
+        print(f"nudging {m['github']} via {m['slack']}, silent days: {f'{WINDOW}+' if days is None else days}")
         try:
-            post(m["slack"], NUDGE)  # a user ID (or a DM channel ID) = DM from the app
+            post(m["slack"], nudge_message(m, days))  # a user ID (or a DM channel ID) = DM from the app
         except (Exception, SystemExit) as e:
             print(f"nudge to {m['github']} failed: {e}")  # one bad channel shouldn't stop the rest
 
