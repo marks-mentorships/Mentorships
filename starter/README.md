@@ -2,7 +2,7 @@
 
 Three files to copy, so you don't start from a blank page. **Copy the structure, not the content.** Every row, project and bullet in them is invented, and everyone who opens this page sees the same ones.
 
-| File | What you get | Open it in |
+| File | What you get | How to open it |
 |---|---|---|
 | [applications.csv](applications.csv) | An application tracker that works out your three funnel rates | Google Sheets: **File → Import → Upload**. In Excel, save it as `.xlsx`, or the rates stop updating |
 | [brag-doc.md](brag-doc.md) | A brag document: everything you shipped, and one table per project | Google Docs: select the text, copy, paste. Or keep the file in a private repo |
