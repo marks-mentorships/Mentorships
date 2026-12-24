@@ -115,22 +115,23 @@ def test_next_9pm_central():
     assert next_9pm(utc(2026, 12, 24, 2, 51)) == utc(2026, 12, 25, 3)
 
 
-def run_daily(results, now, pages, gone=()):
+def run_daily(results, now, pages, refuse=None, calls=None):
     """schedule_daily against a fake Slack that holds `pages` of pending messages: (calls it made, what it printed).
 
-    Deleting an ID in `gone` fails the way Slack fails for a message it has already sent.
+    The list calls are left out of `calls`. Deleting the ID `refuse` fails the way Slack fails.
     """
-    calls, out = [], io.StringIO()
+    calls, out = [] if calls is None else calls, io.StringIO()
 
     def fake_slack(method, **payload):
+        if method == "chat.scheduledMessages.list":
+            return pages[payload.get("cursor")]
         calls.append((method, payload))
-        if payload.get("scheduled_message_id") in gone:
+        if refuse and payload.get("scheduled_message_id") == refuse:
             raise SystemExit("Slack error: invalid_scheduled_message_id")
-        return pages[payload.get("cursor")] if method == "chat.scheduledMessages.list" else {"ok": True}
 
     with patch.object(tracker, "slack", fake_slack), patch.dict(os.environ, {"SLACK_CHANNEL": "C1"}), redirect_stdout(out):
         tracker.schedule_daily(results, now)
-    return [call for call in calls if call[0] != "chat.scheduledMessages.list"], out.getvalue()
+    return calls, out.getvalue()
 
 
 def test_daily_run_schedules_for_9pm_and_replaces_pending():
@@ -157,21 +158,25 @@ def test_daily_run_schedules_for_9pm_and_replaces_pending():
     assert run_daily(results, utc(2026, 11, 5, 20), empty)[0][0][1] == reminder
     assert run_daily(results, utc(2026, 11, 6, 20), empty)[0][0][1]["text"] != reminder["text"]
 
-    # a pending message Slack won't delete any more doesn't stop the evening's messages
-    calls, out = run_daily(results, utc(2026, 11, 5, 9, 43), pages, gone={"Q1"})
-    assert [method for method, _ in calls] == ["chat.deleteScheduledMessage"] * 2 + ["chat.scheduleMessage"] * 2
-    assert "Q1 not deleted" in out
+    # Slack refuses a delete: the run stops there, so the evening never gets two of each message
+    calls = []
+    try:
+        run_daily(results, utc(2026, 11, 5, 9, 43), pages, refuse="Q2", calls=calls)
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("a refused delete should fail the run")
+    assert "chat.scheduleMessage" not in [method for method, _ in calls]
 
     # a roster entry that can't be read fails the run before anything in Slack is touched
-    bad, touched = [({"github": "x", "slack": "U8", "joined": "last week"}, contrib(0))], []
-    with patch.object(tracker, "slack", lambda *a, **k: touched.append(a)), patch.dict(os.environ, {"SLACK_CHANNEL": "C1"}):
-        try:
-            tracker.schedule_daily(bad, utc(2026, 11, 5, 9, 43))
-        except ValueError:
-            pass
-        else:
-            raise AssertionError("a joined date that isn't YYYY-MM-DD should fail the run")
-    assert touched == []
+    bad, calls = [({"github": "x", "slack": "U8", "joined": "last week"}, contrib(0))], []
+    try:
+        run_daily(bad, utc(2026, 11, 5, 9, 43), pages, calls=calls)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a joined date that isn't YYYY-MM-DD should fail the run")
+    assert calls == []
 
     # 2 minutes before 9 PM: tonight's messages stay and the new ones are for tomorrow
     calls, out = run_daily(results, utc(2026, 11, 6, 2, 58), {None: pages[None] | {"response_metadata": {}}})
