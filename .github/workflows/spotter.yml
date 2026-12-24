@@ -2,24 +2,35 @@ name: Spotter
 
 on:
   schedule:
-    - cron: "0 3 * * *" # daily reminder, 03:00 UTC = 9pm CST (10pm during CDT; cron has no DST)
+    # Daily reminder and nudges. GitHub starts these runs hours late, so a run sends nothing itself:
+    # it leaves the messages with Slack for 9pm Central and replaces the ones from the run before it.
+    - cron: "17 1,5,9,13,17,21 * * *"
     - cron: "0 15 * * 0" # weekly summary, Sundays 15:00 UTC
     - cron: "0 15 15 * *" # payment reminder DMs, 15th of each month 15:00 UTC
   workflow_dispatch: # run by hand from the Actions tab
     inputs:
       mode:
         type: choice
-        options: [daily, weekly, roster, payment]
+        options: [daily, weekly, roster, payment, welcome]
         default: daily
+      slack:
+        description: "welcome only: the new mentee's Slack ID from spotter/mentees.json"
+        type: string
 
 jobs:
   spotter:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Two daily runs at once would both schedule the evening messages, so daily runs wait their turn.
+    # Every other mode gets a group of its own: a shared one would cancel all but the last waiting run.
+    # The first part is the same expression as MODE below.
+    concurrency: ${{ (inputs.mode || (github.event.schedule == '0 15 * * 0' && 'weekly') || (github.event.schedule == '0 15 15 * *' && 'payment') || 'daily') == 'daily' && 'spotter-daily' || format('spotter-{0}', github.run_id) }}
     steps:
       - uses: actions/checkout@v4
-      - run: python spotter/tracker.py "$MODE"
+      - run: python spotter/tracker.py "$MODE" "$SLACK_ID"
         env:
           MODE: ${{ inputs.mode || (github.event.schedule == '0 15 * * 0' && 'weekly') || (github.event.schedule == '0 15 15 * *' && 'payment') || 'daily' }}
+          SLACK_ID: ${{ inputs.slack }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SLACK_BOT_TOKEN: ${{ secrets.DATA_SPOTTER_TOKEN }}
           SLACK_CHANNEL: C0CEU65LT18 # #all-mentee

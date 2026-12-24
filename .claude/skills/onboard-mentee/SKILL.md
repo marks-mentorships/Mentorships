@@ -16,6 +16,7 @@ Mark's mentorship repo is public. Anything written to `spotter/mentees.json` is 
    - `linkedin`: the full profile URL.
    - `slack`: the Slack user ID from step 1.
    - `name`: the name as it appears in Slack.
+   - `joined`: today's date as `YYYY-MM-DD`. Don't ask for it. Spotter counts a new mentee's quiet days from this date, so the first nudge comes no sooner than 3 days in.
 
 3. **Store the resume locally, never in a tracked folder.**
    - Ask the user for the resume file path, or confirm the file is already in `resume/mentee_resumes/`.
@@ -25,7 +26,7 @@ Mark's mentorship repo is public. Anything written to `spotter/mentees.json` is 
 
 4. **Add to `spotter/mentees.json`.**
    - Check that no existing entry has the same `name`, `slack` or `github`. If one does, stop and ask.
-   - Append an object in the same style as the file: one object per line, keys in the order `name`, `github`, `slack`, `linkedin`. Keep the array valid JSON. Use `null` only if the file already does.
+   - Append an object in the same style as the file: one object per line, keys in the order `name`, `github`, `slack`, `linkedin`, `joined`. Keep the array valid JSON. Use `null` only if the file already does. Older entries have no `joined`. Leave them as they are.
 
 5. **Add a payment row to `mentorship-payments.csv`.** This file is git-ignored. Ask the user for:
    - the currency and monthly amount (USD, VND or equity), and
@@ -46,8 +47,14 @@ Mark's mentorship repo is public. Anything written to `spotter/mentees.json` is 
 
 7. **Report.** Say what changed: the mentees.json entry, the payment row, and the resume path. Don't commit or push. Mark reviews changes before anything is published. Remind the user that `resume/mentee_resumes/` stays local.
 
+8. **Offer Spotter's welcome DM.** It tells the mentee which GitHub account Spotter reads, what counts, and when it nudges.
+   - Show Mark the text: `env -u SLACK_BOT_TOKEN python3 spotter/tracker.py welcome <Slack ID>` prints it and sends nothing.
+   - The real DM is sent by the workflow, which reads the roster on `main`. So it works only after Mark has pushed the new entry.
+   - Once the entry is on `main` and Mark says to send it, run `gh workflow run spotter.yml -R marks-mentorships/Mentorships -f mode=welcome -f slack=<Slack ID>` once. Never run it without Mark's go-ahead in this conversation.
+
 ## Rules
 
 - Never commit, push or stage anything in this skill.
 - Never write a resume, phone number or personal email into a tracked file.
 - Never guess a Slack ID, GitHub login or LinkedIn URL. Ask.
+- Never send a Slack message, or run a workflow that sends one, unless Mark asked for that message.
