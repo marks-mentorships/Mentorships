@@ -104,6 +104,7 @@ Checklist:
 ## 7. Read before our first session
 
 - [ ] **Mentality:** [the whole guide](../mentality/README.md). It's the mindset everything else builds on.
+- [ ] **The analytics stack, as a comic:** [48 pages](https://marklearndata.com/comics/analytics-stack/?utm_source=github&utm_medium=readme&utm_campaign=mentorships-playbook). The same ideas as the Guidebook below, told as a story. Read it first.
 - [ ] **The Analytics Stack Guidebook:** [the PDF](https://cdn.holistics.io/guidebook/the-analytics-stack-guidebook.pdf). How a modern data stack fits together, end to end.
 - [ ] **My guides:** skim the [main README](../README.md) so you know which guides exist. Don't read them all yet.
 - [ ] **Starter kit:** [three files to copy](../starter/README.md). Start the brag document now. The application tracker and the resume can wait until you apply.
