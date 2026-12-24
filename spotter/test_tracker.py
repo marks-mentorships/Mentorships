@@ -138,8 +138,8 @@ def test_daily_run_schedules_for_9pm_and_replaces_pending():
     tonight = int(utc(2026, 11, 6, 3).timestamp())  # Thu Nov 5, 9 PM CST
     results = [(a, contrib(0, days=[ago(1)])), (b, contrib(0, days=[ago(3)])), (c, None)]
     pages = {  # an earlier run today left a reminder and a nudge, on two pages of Slack's list
-        None: {"scheduled_messages": [{"id": "Q1", "channel_id": "C1", "post_at": tonight}], "response_metadata": {"next_cursor": "p2"}},
-        "p2": {"scheduled_messages": [{"id": "Q2", "channel_id": "D9", "post_at": tonight}], "response_metadata": {"next_cursor": ""}},
+        None: {"scheduled_messages": [{"id": "Q1", "channel_id": "C1", "post_at": tonight, "text": "old reminder"}], "response_metadata": {"next_cursor": "p2"}},
+        "p2": {"scheduled_messages": [{"id": "Q2", "channel_id": "D9", "post_at": tonight, "text": "old nudge"}], "response_metadata": {"next_cursor": ""}},
     }
     calls, out = run_daily(results, utc(2026, 11, 5, 9, 43), pages)  # GitHub started the 03:00 UTC run at 3:43 AM Central
     assert calls[:2] == [
@@ -158,7 +158,12 @@ def test_daily_run_schedules_for_9pm_and_replaces_pending():
     assert run_daily(results, utc(2026, 11, 5, 20), empty)[0][0][1] == reminder
     assert run_daily(results, utc(2026, 11, 6, 20), empty)[0][0][1]["text"] != reminder["text"]
 
-    # Slack refuses a delete: the run stops there, so the evening never gets two of each message
+    # 7 PM Central is already tomorrow in UTC: the days are counted to the Chicago evening, not the UTC date
+    calls, out = run_daily(results, utc(2026, 11, 6, 1), empty)
+    assert calls[0][1]["post_at"] == tonight and "sending at Thu Nov 05" in out
+    assert [p["channel"] for _, p in calls[1:]] == ["U2"] and calls[1][1]["text"].startswith("3 days with ")
+
+    # Slack refuses a delete: the run fails and puts back what it had deleted, so the evening gets one of each
     calls = []
     try:
         run_daily(results, utc(2026, 11, 5, 9, 43), pages, refuse="Q2", calls=calls)
@@ -166,7 +171,7 @@ def test_daily_run_schedules_for_9pm_and_replaces_pending():
         pass
     else:
         raise AssertionError("a refused delete should fail the run")
-    assert "chat.scheduleMessage" not in [method for method, _ in calls]
+    assert calls[2:] == [("chat.scheduleMessage", {"channel": "C1", "text": "old reminder", "post_at": tonight})]
 
     # a roster entry that can't be read fails the run before anything in Slack is touched
     bad, calls = [({"github": "x", "slack": "U8", "joined": "last week"}, contrib(0))], []

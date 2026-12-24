@@ -293,10 +293,20 @@ def schedule_daily(results, now):
     # Worked out before Slack is touched, so a bad roster entry can't cost the evening its messages.
     channel, due = os.environ["SLACK_CHANNEL"], to_nudge(results, slot.date())
     # Only this mode schedules, so every pending message is an earlier daily run's.
-    # A delete that fails stops the run here: better last run's messages tonight than two of each.
-    for s in pending():
-        if int(s["post_at"]) >= at:  # an earlier one goes out within minutes: leave it
-            slack("chat.deleteScheduledMessage", channel=s["channel_id"], scheduled_message_id=s["id"])
+    # A delete that fails stops the run: better last run's messages tonight than two of each.
+    dropped = []
+    try:
+        for s in pending():
+            if int(s["post_at"]) >= at:  # an earlier one goes out within minutes: leave it
+                slack("chat.deleteScheduledMessage", channel=s["channel_id"], scheduled_message_id=s["id"])
+                dropped.append(s)
+    except (Exception, SystemExit):
+        for s in dropped:  # put back what this run already deleted, so the evening still has one of each
+            try:
+                post(s["channel_id"], s["text"], at=int(s["post_at"]))
+            except (Exception, SystemExit) as e:
+                print(f"could not put back a message for {s['channel_id']}: {e}")
+        raise
     print(f"sending at {slot:%a %b %d %I:%M %p %Z}")
     post(channel, DAILY_REMINDERS[slot.toordinal() % len(DAILY_REMINDERS)], at=at)
     for m, days in due:
