@@ -1,16 +1,18 @@
 [
   {"name": "Gwen Nguyen", "github": "gwenniehub", "slack": "U0CED21CBL7", "linkedin": "https://www.linkedin.com/in/gwennienguyen/"},
-  {"name": "Tam Mai", "github": "tammai1610", "slack": "U0CEUPD82VC", "linkedin": "https://www.linkedin.com/in/tammaingoc/"},
+  {"name": "Tam Mai", "github": "tammai1610", "slack": "U0CEUPD82VC", "linkedin": "https://www.linkedin.com/in/tammaingoc/", "portfolio": "https://tammaiportfolio.vercel.app/?v=2"},
   {"name": "Ngoc Ma", "github": "matranmyngoc-lab", "slack": "U0CF4P98925", "linkedin": "https://www.linkedin.com/in/ngocmamanda/"},
-  {"name": "Uy Vo", "github": "herryvo06", "slack": "U0CEUUGB7N2", "linkedin": "https://www.linkedin.com/in/herryvo/"},
-  {"name": "Hien Ta", "github": "hienta16", "slack": "U0CERM56HPD", "linkedin": "https://www.linkedin.com/in/hien-ta-b75633365/"},
-  {"name": "Mia Tran", "github": "MiaTran1112", "slack": "U0CFBNU5B8C", "linkedin": "https://www.linkedin.com/in/miatran1207/"},
+  {"name": "Uy Vo", "github": "herryvo06", "slack": "U0CEUUGB7N2", "linkedin": "https://www.linkedin.com/in/herryvo/", "portfolio": "https://herryvo06.github.io/"},
+  {"name": "Hien Ta", "github": "hienta16", "slack": "U0CERM56HPD", "linkedin": "https://www.linkedin.com/in/hien-ta-b75633365/", "portfolio": "https://hienta16.github.io/"},
+  {"name": "Mia Tran", "github": "MiaTran1112", "slack": "U0CFBNU5B8C", "linkedin": "https://www.linkedin.com/in/miatran1207/", "portfolio": "https://miatran.netlify.app/"},
   {"name": "Tony Dam", "github": "tony071204", "slack": "U0CEN7QTX4P", "linkedin": "https://www.linkedin.com/in/tonydam0712/"},
-  {"name": "Alyssa Le", "github": "alyssaqle", "slack": "U0CFHMU2KL4", "linkedin": "https://www.linkedin.com/in/alyssaqle/"},
+  {"name": "Alyssa Le", "github": "alyssaqle", "slack": "U0CFHMU2KL4", "linkedin": "https://www.linkedin.com/in/alyssaqle/", "portfolio": "https://aboutalyssa.com/"},
   {"name": "Kevin Doan", "github": "Khoadoanduy", "slack": "U0CFEQ1JX0V", "linkedin": "https://www.linkedin.com/in/kevin-doan-tcu/"},
   {"name": "Hung Nguyen", "github": "Kin-N", "slack": "U0CM5J95BQB", "linkedin": "https://www.linkedin.com/in/kin-nguyen/"},
   {"name": "Thanh Nha Phan", "github": "nhaphan3105", "slack": "U0CMU5Q6DSS", "linkedin": "https://www.linkedin.com/in/phanthanhnha/"},
   {"name": "Henry Nguyen", "github": "henryng15", "slack": "U0CMF4ZS3TR", "linkedin": "https://www.linkedin.com/in/hoanng15/"},
   {"name": "Jena Van", "slack": "U0CSVB79B45", "linkedin": "https://www.linkedin.com/in/thao-van-8b0b06333/"},
-  {"name": "Lilia Hoang", "github": "NgocKhanhHoang", "slack": "U0CT726SU74", "linkedin": "https://www.linkedin.com/in/liliahoang/"}
+  {"name": "Lilia Hoang", "github": "NgocKhanhHoang", "slack": "U0CT726SU74", "linkedin": "https://www.linkedin.com/in/liliahoang/"},
+  {"name": "Lam Le", "github": "lehuukimlam", "slack": "U0D229P6CTA", "linkedin": "https://www.linkedin.com/in/lamle2507/", "portfolio": "https://lehuukimlam.github.io/"},
+  {"name": "Lyna Huynh", "slack": "U0D21TGCGN4", "linkedin": "https://www.linkedin.com/in/lyna-huynh-883945256/"}
 ]

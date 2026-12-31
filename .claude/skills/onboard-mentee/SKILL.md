@@ -14,6 +14,7 @@ Mark's mentorship repo is public. Anything written to `spotter/mentees.json` is 
 2. **Collect the roster fields.** Ask for anything missing:
    - `github`: the GitHub login without `@`. Optional. The GitHub tracker skips mentees without it.
    - `linkedin`: the full profile URL.
+   - `portfolio`: the full portfolio site URL. Optional. Leave the key out if they have none.
    - `slack`: the Slack user ID from step 1.
    - `name`: the name as it appears in Slack.
 
@@ -25,7 +26,7 @@ Mark's mentorship repo is public. Anything written to `spotter/mentees.json` is 
 
 4. **Add to `spotter/mentees.json`.**
    - Check that no existing entry has the same `name`, `slack` or `github`. If one does, stop and ask.
-   - Append an object in the same style as the file: one object per line, keys in the order `name`, `github`, `slack`, `linkedin`. Keep the array valid JSON. Use `null` only if the file already does.
+   - Append an object in the same style as the file: one object per line, keys in the order `name`, `github`, `slack`, `linkedin`, `portfolio`. Keep the array valid JSON. Use `null` only if the file already does.
 
 5. **Add a payment row to `mentorship-payments.csv`.** This file is git-ignored. Ask the user for:
    - the currency and monthly amount (USD, VND or equity), and
